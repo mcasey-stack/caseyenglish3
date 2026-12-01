@@ -71,7 +71,7 @@
   .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
   .tabs button {
     font: 500 15px var(--serif); font-variant-caps: all-small-caps; letter-spacing: .18em;
-    color: var(--muted); background: none; border: 1px solid transparent; padding: 4px 12px 6px; cursor: pointer;
+    color: var(--muted); background: none; border: 1px solid transparent; padding: 4px 9px 6px; cursor: pointer;
   }
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-selected="true"] { color: var(--gold-hi); border-color: var(--rule); background: var(--hall); box-shadow: inset 0 -2px 0 var(--gold); }
@@ -191,6 +191,55 @@
   .meta { font: 400 15px var(--sans); color: var(--ink-dim); margin: 0 0 6px; }
   .meta a { color: var(--rubric); text-underline-offset: 3px; }
 
+
+  /* map */
+  main.mapmode { grid-template-columns: 1.45fr 18px 1fr; }
+  main.mapmode .left { padding: 14px 24px 12px; }
+  main.mapmode .notes { font-size: 16px; padding-top: 18px; }
+  .mapplate { width: min(100%, calc((100vh - 286px) * 1.199 + 26px)); width: min(100%, calc((100dvh - 286px) * 1.199 + 26px)); margin: 2px auto 0; }
+  .mapsvg { display: block; width: 100%; height: auto; background: #cfc6a6; }
+  .mapsvg .base path { vector-effect: non-scaling-stroke; }
+  .mapsvg .base .land { stroke-width: .9px; } .mapsvg .base .lakes { stroke-width: .7px; } .mapsvg .base .grat { stroke-width: .5px; }
+  .mapsvg text { font-family: var(--serif); paint-order: stroke; stroke: #efe3c3; stroke-width: calc(5px / var(--z, 1)); stroke-linejoin: round; }
+  .mapsvg .sea text, .mapsvg text.sea { stroke: #cfc6a6; fill: #5f5638; font-style: italic; font-size: calc(30px * var(--m, 1) / var(--z, 1)); letter-spacing: .04em; }
+  .mapsvg text.sea.sub { font-size: calc(22px * var(--m, 1) / var(--z, 1)); letter-spacing: 0; }
+  .mapsvg .modern text { font: 600 calc(21px * var(--m, 1) / var(--z, 1)) var(--sans); letter-spacing: .24em; fill: #8d7d5b; stroke-width: calc(4px / var(--z, 1)); }
+  .mapsvg.nomodern .modern { display: none; }
+  .mapsvg text.ppl { font-size: calc(33px * var(--m, 1) / var(--z, 1)); font-weight: 600; font-variant-caps: all-small-caps; letter-spacing: .08em; fill: var(--ink); }
+  .mapsvg text.plc { font-size: calc(26px * var(--m, 1) / var(--z, 1)); font-style: italic; fill: var(--ink); }
+  .mapsvg text.rl { font-size: calc(26px * var(--m, 1) / var(--z, 1)); font-style: italic; font-weight: 600; }
+  .mapsvg text.faint { fill: #6b5739; font-weight: 500; }
+  .mapsvg .go { cursor: pointer; }
+  .mapsvg .go text { text-decoration: underline; text-decoration-thickness: calc(2px / var(--z, 1)); text-underline-offset: calc(5px / var(--z, 1)); }
+  .mapsvg .go:hover text, .mapsvg .go:focus text { fill: var(--rubric); }
+  .mapsvg .go:focus { outline: none; }
+  .mapsvg .go:focus-visible text { fill: var(--rubric); stroke: var(--gold-hi); }
+  .mapsvg .dot { fill: var(--ink); stroke: #efe3c3; stroke-width: calc(3px / var(--z, 1)); }
+  .mapsvg .qm { fill: #efe3c3; stroke: var(--ink); stroke-width: calc(2.5px / var(--z, 1)); }
+  .mapsvg .qm + text { font: 700 calc(22px * var(--m, 1) / var(--z, 1)) var(--sans); fill: var(--ink); stroke: none; }
+  .mapsvg .line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: calc(4px / var(--z, 1)); stroke-dasharray: calc(3px / var(--z, 1)) calc(8px / var(--z, 1)); }
+  .mapsvg .line.dash { stroke-dasharray: calc(12px / var(--z, 1)) calc(9px / var(--z, 1)); }
+  .mapsvg .wall { fill: none; stroke: var(--ink); stroke-width: calc(5px / var(--z, 1)); stroke-dasharray: calc(2px / var(--z, 1)) calc(7px / var(--z, 1)); stroke-linecap: round; }
+  .mapsvg .rt { fill: none; stroke-width: calc(5px / var(--z, 1)); stroke-linecap: round; stroke-linejoin: round; }
+  .mapsvg .rt.dash { stroke-dasharray: calc(14px / var(--z, 1)) calc(11px / var(--z, 1)); }
+  .mapsvg .rt.dots { stroke-dasharray: 0.1px calc(11px / var(--z, 1)); stroke-width: calc(6px / var(--z, 1)); }
+  .mapsvg .rt.draw { stroke-dasharray: var(--len) var(--len); stroke-dashoffset: var(--len); animation: rtdraw .9s ease-out forwards; }
+  .mapsvg .rt.fade, .mapsvg .lab { animation: rtfade .6s ease-out both; }
+  .mapsvg .past .rt { stroke: #8d7d5b !important; stroke-width: calc(3px / var(--z, 1)); opacity: .55; }
+  @keyframes rtdraw { to { stroke-dashoffset: 0; } }
+  @keyframes rtfade { from { opacity: 0; } to { opacity: 1; } }
+  .c-r { stroke: #a8361f; } .c-b { stroke: #2b5a73; } .c-g { stroke: #4a6a22; } .c-p { stroke: #6d3b6a; } .c-k { stroke: #3c2c18; } .c-o { stroke: #9a5b0e; }
+  text.c-r { fill: #a8361f; } text.c-b { fill: #2b5a73; } text.c-g { fill: #4a6a22; } text.c-p { fill: #6d3b6a; } text.c-k { fill: #3c2c18; } text.c-o { fill: #9a5b0e; }
+  .mapkey { position: absolute; right: 19px; bottom: 19px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 1px 10px; max-width: 250px;
+            font: 400 11.5px/1.35 var(--sans); color: var(--ink); background: rgba(239, 227, 195, .92); border: 1px solid var(--vellum-rule); padding: 4px 8px 5px; }
+  .mapkey .sw { display: inline-block; width: 20px; height: 0; border-top: 3px solid var(--ink-dim); vertical-align: middle; margin-right: 5px; }
+  .mapkey .sw.d { border-top-style: dashed; } .mapkey .sw.o { border-top-style: dotted; border-top-width: 4px; }
+  .mapkey .btn { font: 600 11.5px var(--sans); color: var(--ink); background: none; border: 1px solid var(--vellum-rule); padding: 2px 9px; cursor: pointer; }
+  .mapkey .btn[aria-pressed="true"] { background: rgba(120, 90, 50, .18); }
+  .left .kicker + h2.maph { margin-bottom: 8px; }
+  .note .src { font-size: 15px; }
+  @media (min-width: 1500px) { .mapsvg { --m: .82; } }
+
   /* ---------- notes ---------- */
   .notes { background: var(--hall); font-size: 17px; line-height: 1.6; }
   .note { margin-bottom: 20px; }
@@ -251,7 +300,10 @@
     .tabs { order: 5; flex-basis: 100%; }
     .seam { padding: 0 44px; height: 22px; } .seam .band { background-size: auto 16px; }
     .seam .beast { height: 36px; width: 54px; top: -7px; }
-    main { grid-template-columns: 1fr; }
+    main, main.mapmode { grid-template-columns: 1fr; }
+    main.mapmode .left { padding: 20px 16px 24px; }
+    .mapkey { position: static; margin-top: 10px; }
+    .mapsvg { --m: 1.45; }
     .gutter { height: 14px; background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNi4wMCIgaGVpZ2h0PSIxOS42MCIgdmlld0JveD0iMCAwIDI2LjAwIDE5LjYwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImcyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjRkYzhlIi8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiNkMGExNDIiLz48c3RvcCBvZmZzZXQ9Ii43OCIgc3RvcC1jb2xvcj0iIzljNzAyNyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZlNGMxNyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNLTE1LjYsMTIuMkwtMTQuOCwxMS41TC0xNC4wLDEwLjdMLTEzLjIsMTAuMEwtMTIuNCw5LjJMLTExLjYsOC41TC0xMC44LDcuN0wtMTAuMCw3LjBMLTkuMiw2LjNMLTguNCw1LjZMLTcuNiw1LjBMLTYuOCw0LjZMLTYuMCw0LjdMLTUuMiw1LjJMLTQuNCw1LjhMLTMuNiw2LjVMLTIuOCw3LjJMLTIuMCw3LjlMLTEuMiw4LjdMLTAuNCw5LjRMMC40LDEwLjJMMS4yLDEwLjlMMi4wLDExLjdMMi44LDEyLjRMMy42LDEzLjFMNC40LDEzLjhMNS4yLDE0LjRMNi4wLDE0LjlMNi44LDE1LjBMNy42LDE0LjZMOC40LDE0LjBMOS4yLDEzLjNMMTAuMCwxMi42TDEwLjgsMTEuOUwxMS42LDExLjFMMTIuNCwxMC40TDEzLjIsOS42TDE0LjAsOC45TDE0LjgsOC4xTDE1LjYsNy40TDE2LjQsNi43TDE3LjIsNS45TDE4LjAsNS4zTDE4LjgsNC44TDE5LjYsNC42TDIwLjQsNC45TDIxLjIsNS41TDIyLjAsNi4xTDIyLjgsNi44TDIzLjYsNy42TDI0LjQsOC4zTDI1LjIsOS4xTDI2LjAsOS44TDI2LjgsMTAuNUwyNy42LDExLjNMMjguNCwxMi4wTDI5LjIsMTIuOEwzMC4wLDEzLjVMMzAuOCwxNC4xTDMxLjYsMTQuN0wzMi40LDE1LjBMMzMuMiwxNC44TDM0LjAsMTQuM0wzNC44LDEzLjdMMzUuNiwxMi45TDM2LjQsMTIuMkwzNy4yLDExLjVMMzguMCwxMC43TDM4LjgsMTAuMEwzOS42LDkuMkw0MC40LDguNUw0MS4yLDcuNyIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjYuODAiLz48cGF0aCBkPSJNLTE1LjYsMTIuMkwtMTQuOCwxMS41TC0xNC4wLDEwLjdMLTEzLjIsMTAuMEwtMTIuNCw5LjJMLTExLjYsOC41TC0xMC44LDcuN0wtMTAuMCw3LjBMLTkuMiw2LjNMLTguNCw1LjZMLTcuNiw1LjBMLTYuOCw0LjZMLTYuMCw0LjdMLTUuMiw1LjJMLTQuNCw1LjhMLTMuNiw2LjVMLTIuOCw3LjJMLTIuMCw3LjlMLTEuMiw4LjdMLTAuNCw5LjRMMC40LDEwLjJMMS4yLDEwLjlMMi4wLDExLjdMMi44LDEyLjRMMy42LDEzLjFMNC40LDEzLjhMNS4yLDE0LjRMNi4wLDE0LjlMNi44LDE1LjBMNy42LDE0LjZMOC40LDE0LjBMOS4yLDEzLjNMMTAuMCwxMi42TDEwLjgsMTEuOUwxMS42LDExLjFMMTIuNCwxMC40TDEzLjIsOS42TDE0LjAsOC45TDE0LjgsOC4xTDE1LjYsNy40TDE2LjQsNi43TDE3LjIsNS45TDE4LjAsNS4zTDE4LjgsNC44TDE5LjYsNC42TDIwLjQsNC45TDIxLjIsNS41TDIyLjAsNi4xTDIyLjgsNi44TDIzLjYsNy42TDI0LjQsOC4zTDI1LjIsOS4xTDI2LjAsOS44TDI2LjgsMTAuNUwyNy42LDExLjNMMjguNCwxMi4wTDI5LjIsMTIuOEwzMC4wLDEzLjVMMzAuOCwxNC4xTDMxLjYsMTQuN0wzMi40LDE1LjBMMzMuMiwxNC44TDM0LjAsMTQuM0wzNC44LDEzLjdMMzUuNiwxMi45TDM2LjQsMTIuMkwzNy4yLDExLjVMMzguMCwxMC43TDM4LjgsMTAuMEwzOS42LDkuMkw0MC40LDguNUw0MS4yLDcuNyIgc3Ryb2tlPSJ1cmwoI2cyKSIgc3Ryb2tlLXdpZHRoPSI0LjIwIi8+PHBhdGggZD0iTS0xNS42LDEyLjJMLTE0LjgsMTEuNUwtMTQuMCwxMC43TC0xMy4yLDEwLjBMLTEyLjQsOS4yTC0xMS42LDguNUwtMTAuOCw3LjdMLTEwLjAsNy4wTC05LjIsNi4zTC04LjQsNS42TC03LjYsNS4wTC02LjgsNC42TC02LjAsNC43TC01LjIsNS4yTC00LjQsNS44TC0zLjYsNi41TC0yLjgsNy4yTC0yLjAsNy45TC0xLjIsOC43TC0wLjQsOS40TDAuNCwxMC4yTDEuMiwxMC45TDIuMCwxMS43TDIuOCwxMi40TDMuNiwxMy4xTDQuNCwxMy44TDUuMiwxNC40TDYuMCwxNC45TDYuOCwxNS4wTDcuNiwxNC42TDguNCwxNC4wTDkuMiwxMy4zTDEwLjAsMTIuNkwxMC44LDExLjlMMTEuNiwxMS4xTDEyLjQsMTAuNEwxMy4yLDkuNkwxNC4wLDguOUwxNC44LDguMUwxNS42LDcuNEwxNi40LDYuN0wxNy4yLDUuOUwxOC4wLDUuM0wxOC44LDQuOEwxOS42LDQuNkwyMC40LDQuOUwyMS4yLDUuNUwyMi4wLDYuMUwyMi44LDYuOEwyMy42LDcuNkwyNC40LDguM0wyNS4yLDkuMUwyNi4wLDkuOEwyNi44LDEwLjVMMjcuNiwxMS4zTDI4LjQsMTIuMEwyOS4yLDEyLjhMMzAuMCwxMy41TDMwLjgsMTQuMUwzMS42LDE0LjdMMzIuNCwxNS4wTDMzLjIsMTQuOEwzNC4wLDE0LjNMMzQuOCwxMy43TDM1LjYsMTIuOUwzNi40LDEyLjJMMzcuMiwxMS41TDM4LjAsMTAuN0wzOC44LDEwLjBMMzkuNiw5LjJMNDAuNCw4LjVMNDEuMiw3LjciIHN0cm9rZT0icmdiYSgyNTUsMjQwLDE5MCwuNTUpIiBzdHJva2Utd2lkdGg9IjAuNjciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0wLjUwLC0wLjUwKSIvPjxwYXRoIGQ9Ik0tMTUuNiw3LjRMLTE0LjgsOC4xTC0xNC4wLDguOUwtMTMuMiw5LjZMLTEyLjQsMTAuNEwtMTEuNiwxMS4xTC0xMC44LDExLjlMLTEwLjAsMTIuNkwtOS4yLDEzLjNMLTguNCwxNC4wTC03LjYsMTQuNkwtNi44LDE1LjBMLTYuMCwxNC45TC01LjIsMTQuNEwtNC40LDEzLjhMLTMuNiwxMy4xTC0yLjgsMTIuNEwtMi4wLDExLjdMLTEuMiwxMC45TC0wLjQsMTAuMkwwLjQsOS40TDEuMiw4LjdMMi4wLDcuOUwyLjgsNy4yTDMuNiw2LjVMNC40LDUuOEw1LjIsNS4yTDYuMCw0LjdMNi44LDQuNkw3LjYsNS4wTDguNCw1LjZMOS4yLDYuM0wxMC4wLDcuMEwxMC44LDcuN0wxMS42LDguNUwxMi40LDkuMkwxMy4yLDEwLjBMMTQuMCwxMC43TDE0LjgsMTEuNUwxNS42LDEyLjJMMTYuNCwxMi45TDE3LjIsMTMuN0wxOC4wLDE0LjNMMTguOCwxNC44TDE5LjYsMTUuMEwyMC40LDE0LjdMMjEuMiwxNC4xTDIyLjAsMTMuNUwyMi44LDEyLjhMMjMuNiwxMi4wTDI0LjQsMTEuM0wyNS4yLDEwLjVMMjYuMCw5LjhMMjYuOCw5LjFMMjcuNiw4LjNMMjguNCw3LjZMMjkuMiw2LjhMMzAuMCw2LjFMMzAuOCw1LjVMMzEuNiw0LjlMMzIuNCw0LjZMMzMuMiw0LjhMMzQuMCw1LjNMMzQuOCw1LjlMMzUuNiw2LjdMMzYuNCw3LjRMMzcuMiw4LjFMMzguMCw4LjlMMzguOCw5LjZMMzkuNiwxMC40TDQwLjQsMTEuMUw0MS4yLDExLjkiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSI2LjgwIi8+PHBhdGggZD0iTS0xNS42LDcuNEwtMTQuOCw4LjFMLTE0LjAsOC45TC0xMy4yLDkuNkwtMTIuNCwxMC40TC0xMS42LDExLjFMLTEwLjgsMTEuOUwtMTAuMCwxMi42TC05LjIsMTMuM0wtOC40LDE0LjBMLTcuNiwxNC42TC02LjgsMTUuMEwtNi4wLDE0LjlMLTUuMiwxNC40TC00LjQsMTMuOEwtMy42LDEzLjFMLTIuOCwxMi40TC0yLjAsMTEuN0wtMS4yLDEwLjlMLTAuNCwxMC4yTDAuNCw5LjRMMS4yLDguN0wyLjAsNy45TDIuOCw3LjJMMy42LDYuNUw0LjQsNS44TDUuMiw1LjJMNi4wLDQuN0w2LjgsNC42TDcuNiw1LjBMOC40LDUuNkw5LjIsNi4zTDEwLjAsNy4wTDEwLjgsNy43TDExLjYsOC41TDEyLjQsOS4yTDEzLjIsMTAuMEwxNC4wLDEwLjdMMTQuOCwxMS41TDE1LjYsMTIuMkwxNi40LDEyLjlMMTcuMiwxMy43TDE4LjAsMTQuM0wxOC44LDE0LjhMMTkuNiwxNS4wTDIwLjQsMTQuN0wyMS4yLDE0LjFMMjIuMCwxMy41TDIyLjgsMTIuOEwyMy42LDEyLjBMMjQuNCwxMS4zTDI1LjIsMTAuNUwyNi4wLDkuOEwyNi44LDkuMUwyNy42LDguM0wyOC40LDcuNkwyOS4yLDYuOEwzMC4wLDYuMUwzMC44LDUuNUwzMS42LDQuOUwzMi40LDQuNkwzMy4yLDQuOEwzNC4wLDUuM0wzNC44LDUuOUwzNS42LDYuN0wzNi40LDcuNEwzNy4yLDguMUwzOC4wLDguOUwzOC44LDkuNkwzOS42LDEwLjRMNDAuNCwxMS4xTDQxLjIsMTEuOSIgc3Ryb2tlPSJ1cmwoI2cyKSIgc3Ryb2tlLXdpZHRoPSI0LjIwIi8+PHBhdGggZD0iTS0xNS42LDcuNEwtMTQuOCw4LjFMLTE0LjAsOC45TC0xMy4yLDkuNkwtMTIuNCwxMC40TC0xMS42LDExLjFMLTEwLjgsMTEuOUwtMTAuMCwxMi42TC05LjIsMTMuM0wtOC40LDE0LjBMLTcuNiwxNC42TC02LjgsMTUuMEwtNi4wLDE0LjlMLTUuMiwxNC40TC00LjQsMTMuOEwtMy42LDEzLjFMLTIuOCwxMi40TC0yLjAsMTEuN0wtMS4yLDEwLjlMLTAuNCwxMC4yTDAuNCw5LjRMMS4yLDguN0wyLjAsNy45TDIuOCw3LjJMMy42LDYuNUw0LjQsNS44TDUuMiw1LjJMNi4wLDQuN0w2LjgsNC42TDcuNiw1LjBMOC40LDUuNkw5LjIsNi4zTDEwLjAsNy4wTDEwLjgsNy43TDExLjYsOC41TDEyLjQsOS4yTDEzLjIsMTAuMEwxNC4wLDEwLjdMMTQuOCwxMS41TDE1LjYsMTIuMkwxNi40LDEyLjlMMTcuMiwxMy43TDE4LjAsMTQuM0wxOC44LDE0LjhMMTkuNiwxNS4wTDIwLjQsMTQuN0wyMS4yLDE0LjFMMjIuMCwxMy41TDIyLjgsMTIuOEwyMy42LDEyLjBMMjQuNCwxMS4zTDI1LjIsMTAuNUwyNi4wLDkuOEwyNi44LDkuMUwyNy42LDguM0wyOC40LDcuNkwyOS4yLDYuOEwzMC4wLDYuMUwzMC44LDUuNUwzMS42LDQuOUwzMi40LDQuNkwzMy4yLDQuOEwzNC4wLDUuM0wzNC44LDUuOUwzNS42LDYuN0wzNi40LDcuNEwzNy4yLDguMUwzOC4wLDguOUwzOC44LDkuNkwzOS42LDEwLjRMNDAuNCwxMS4xTDQxLjIsMTEuOSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNDAsMTkwLC41NSkiIHN0cm9rZS13aWR0aD0iMC42NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTAuNTAsLTAuNTApIi8+PHBhdGggZD0iTS0xNS42LDEyLjJMLTE0LjgsMTEuNUwtMTQuMCwxMC43TC0xMy4yLDEwLjBMLTEyLjQsOS4yTC0xMS42LDguNUwtMTAuOCw3LjdMLTEwLjAsNy4wTC05LjIsNi4zTC04LjQsNS42TC04LjAsNS4zIiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iNi44MCIvPjxwYXRoIGQ9Ik0tMTUuNiwxMi4yTC0xNC44LDExLjVMLTE0LjAsMTAuN0wtMTMuMiwxMC4wTC0xMi40LDkuMkwtMTEuNiw4LjVMLTEwLjgsNy43TC0xMC4wLDcuMEwtOS4yLDYuM0wtOC40LDUuNkwtOC4wLDUuMyIgc3Ryb2tlPSJ1cmwoI2cyKSIgc3Ryb2tlLXdpZHRoPSI0LjIwIi8+PHBhdGggZD0iTS0xNS42LDEyLjJMLTE0LjgsMTEuNUwtMTQuMCwxMC43TC0xMy4yLDEwLjBMLTEyLjQsOS4yTC0xMS42LDguNUwtMTAuOCw3LjdMLTEwLjAsNy4wTC05LjIsNi4zTC04LjQsNS42TC04LjAsNS4zIiBzdHJva2U9InJnYmEoMjU1LDI0MCwxOTAsLjU1KSIgc3Ryb2tlLXdpZHRoPSIwLjY3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMC41MCwtMC41MCkiLz48cGF0aCBkPSJNLTUuMCwxNC4zTC00LjQsMTMuOEwtMy42LDEzLjFMLTIuOCwxMi40TC0yLjAsMTEuN0wtMS4yLDEwLjlMLTAuNCwxMC4yTDAuNCw5LjRMMS4yLDguN0wyLjAsNy45TDIuOCw3LjJMMy42LDYuNUw0LjQsNS44TDUuMCw1LjMiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSI2LjgwIi8+PHBhdGggZD0iTS01LjAsMTQuM0wtNC40LDEzLjhMLTMuNiwxMy4xTC0yLjgsMTIuNEwtMi4wLDExLjdMLTEuMiwxMC45TC0wLjQsMTAuMkwwLjQsOS40TDEuMiw4LjdMMi4wLDcuOUwyLjgsNy4yTDMuNiw2LjVMNC40LDUuOEw1LjAsNS4zIiBzdHJva2U9InVybCgjZzIpIiBzdHJva2Utd2lkdGg9IjQuMjAiLz48cGF0aCBkPSJNLTUuMCwxNC4zTC00LjQsMTMuOEwtMy42LDEzLjFMLTIuOCwxMi40TC0yLjAsMTEuN0wtMS4yLDEwLjlMLTAuNCwxMC4yTDAuNCw5LjRMMS4yLDguN0wyLjAsNy45TDIuOCw3LjJMMy42LDYuNUw0LjQsNS44TDUuMCw1LjMiIHN0cm9rZT0icmdiYSgyNTUsMjQwLDE5MCwuNTUpIiBzdHJva2Utd2lkdGg9IjAuNjciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0wLjUwLC0wLjUwKSIvPjxwYXRoIGQ9Ik04LjAsMTQuM0w4LjQsMTQuMEw5LjIsMTMuM0wxMC4wLDEyLjZMMTAuOCwxMS45TDExLjYsMTEuMUwxMi40LDEwLjRMMTMuMiw5LjZMMTQuMCw4LjlMMTQuOCw4LjFMMTUuNiw3LjRMMTYuNCw2LjdMMTcuMiw1LjlMMTguMCw1LjMiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSI2LjgwIi8+PHBhdGggZD0iTTguMCwxNC4zTDguNCwxNC4wTDkuMiwxMy4zTDEwLjAsMTIuNkwxMC44LDExLjlMMTEuNiwxMS4xTDEyLjQsMTAuNEwxMy4yLDkuNkwxNC4wLDguOUwxNC44LDguMUwxNS42LDcuNEwxNi40LDYuN0wxNy4yLDUuOUwxOC4wLDUuMyIgc3Ryb2tlPSJ1cmwoI2cyKSIgc3Ryb2tlLXdpZHRoPSI0LjIwIi8+PHBhdGggZD0iTTguMCwxNC4zTDguNCwxNC4wTDkuMiwxMy4zTDEwLjAsMTIuNkwxMC44LDExLjlMMTEuNiwxMS4xTDEyLjQsMTAuNEwxMy4yLDkuNkwxNC4wLDguOUwxNC44LDguMUwxNS42LDcuNEwxNi40LDYuN0wxNy4yLDUuOUwxOC4wLDUuMyIgc3Ryb2tlPSJyZ2JhKDI1NSwyNDAsMTkwLC41NSkiIHN0cm9rZS13aWR0aD0iMC42NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTAuNTAsLTAuNTApIi8+PHBhdGggZD0iTTIxLjAsMTQuM0wyMS4yLDE0LjFMMjIuMCwxMy41TDIyLjgsMTIuOEwyMy42LDEyLjBMMjQuNCwxMS4zTDI1LjIsMTAuNUwyNi4wLDkuOEwyNi44LDkuMUwyNy42LDguM0wyOC40LDcuNkwyOS4yLDYuOEwzMC4wLDYuMUwzMC44LDUuNUwzMS4wLDUuMyIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjYuODAiLz48cGF0aCBkPSJNMjEuMCwxNC4zTDIxLjIsMTQuMUwyMi4wLDEzLjVMMjIuOCwxMi44TDIzLjYsMTIuMEwyNC40LDExLjNMMjUuMiwxMC41TDI2LjAsOS44TDI2LjgsOS4xTDI3LjYsOC4zTDI4LjQsNy42TDI5LjIsNi44TDMwLjAsNi4xTDMwLjgsNS41TDMxLjAsNS4zIiBzdHJva2U9InVybCgjZzIpIiBzdHJva2Utd2lkdGg9IjQuMjAiLz48cGF0aCBkPSJNMjEuMCwxNC4zTDIxLjIsMTQuMUwyMi4wLDEzLjVMMjIuOCwxMi44TDIzLjYsMTIuMEwyNC40LDExLjNMMjUuMiwxMC41TDI2LjAsOS44TDI2LjgsOS4xTDI3LjYsOC4zTDI4LjQsNy42TDI5LjIsNi44TDMwLjAsNi4xTDMwLjgsNS41TDMxLjAsNS4zIiBzdHJva2U9InJnYmEoMjU1LDI0MCwxOTAsLjU1KSIgc3Ryb2tlLXdpZHRoPSIwLjY3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMC41MCwtMC41MCkiLz48cGF0aCBkPSJNMzQuMCwxNC4zTDM0LjgsMTMuN0wzNS42LDEyLjlMMzYuNCwxMi4yTDM3LjIsMTEuNUwzOC4wLDEwLjdMMzguOCwxMC4wTDM5LjYsOS4yTDQwLjQsOC41TDQxLjIsNy43IiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iNi44MCIvPjxwYXRoIGQ9Ik0zNC4wLDE0LjNMMzQuOCwxMy43TDM1LjYsMTIuOUwzNi40LDEyLjJMMzcuMiwxMS41TDM4LjAsMTAuN0wzOC44LDEwLjBMMzkuNiw5LjJMNDAuNCw4LjVMNDEuMiw3LjciIHN0cm9rZT0idXJsKCNnMikiIHN0cm9rZS13aWR0aD0iNC4yMCIvPjxwYXRoIGQ9Ik0zNC4wLDE0LjNMMzQuOCwxMy43TDM1LjYsMTIuOUwzNi40LDEyLjJMMzcuMiwxMS41TDM4LjAsMTAuN0wzOC44LDEwLjBMMzkuNiw5LjJMNDAuNCw4LjVMNDEuMiw3LjciIHN0cm9rZT0icmdiYSgyNTUsMjQwLDE5MCwuNTUpIiBzdHJva2Utd2lkdGg9IjAuNjciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0wLjUwLC0wLjUwKSIvPjwvZz48L3N2Zz4=) repeat-x left center / auto 12px, var(--night); }
     .col { overflow: visible; padding: 20px 16px 24px; }
     .left { font-size: 18px; }
@@ -272,6 +324,7 @@
   <h1><span class="ttl"><span class="init" aria-hidden="true">B</span><span aria-hidden="true">eowulf</span><span class="sr">Beowulf</span></span><span class="sub">Reading Room</span></h1>
   <div class="tabs" role="tablist" aria-label="Reading room sections">
     <button role="tab" data-view="plot">Plot</button>
+    <button role="tab" data-view="map">Map</button>
     <button role="tab" data-view="quotes">Quotes</button>
     <button role="tab" data-view="sleep">Sleep words</button>
     <button role="tab" data-view="watch">Watch</button>
@@ -851,6 +904,283 @@ const WATCH = [
   how: `Separate what was measured from what was claimed. The DNA test measured one thing: the person was female. "Warrior" is a reading of the grave goods, and scholars still argue about it. The video presents it as settled.` }
 ];
 
+
+/* map tab
+   Base map: /beowulf/img/map-base.svg, Natural Earth 1:10m coastlines (modern), Lambert conformal conic.
+   MAPP holds that projection so places can be given as [longitude, latitude].
+   Items: rt = route (s: "dash" for a best guess, "dots" for the poem's own claim), ppl = people, plc = place with a dot,
+   q = place nobody has found, txt = plain label, wall / border = drawn lines. go = stop key to jump to.
+   zoom = [[west, south], [east, north]] to show; hide = labels in MODERN or SEAS to leave off. */
+const MAPP = { W: 1000, H: 834, par: [50, 60], rot: -4, k: 3352.4555406851086, tx: 542.3550194916238, ty: 4071.5381702940285 };
+const MODERN = [["IRELAND", -8.0, 53.0], ["SCOTLAND", -4.6, 57.1], ["WALES", -3.75, 52.05], ["ENGLAND", -1.0, 52.05], ["FRANCE", 3.4, 48.3],
+  ["NETHERLANDS", 5.8, 52.25], ["GERMANY", 10.6, 52.3], ["DENMARK", 9.25, 56.45], ["NORWAY", 8.2, 60.6], ["SWEDEN", 15.4, 57.0]];
+const SEAS = [["North Sea", 2.4, 57.7], ["Baltic", 18.4, 55.35], ["Atlantic", -8.2, 50.2]];
+
+const MAP = [
+/* ---------- the poem ---------- */
+{ grp: "poem", key: "world", title: "Where the Poem Happens", when: "Set in the 500s",
+  m: [
+    { t: "plc", s: "Heorot", at: [11.97, 55.6], dx: 12, dy: -12, go: "heorot" },
+    { t: "ppl", s: "Danes", at: [11.6, 55.3], go: "heorot" },
+    { t: "ppl", s: "Geats", at: [13.7, 58.0], go: "heorot" },
+    { t: "ppl", s: "Swedes", at: [16.0, 59.95], go: "swedes" },
+    { t: "ppl", s: "Frisians", at: [6.2, 53.0], go: "finnsburg" },
+    { t: "ppl", s: "Franks", at: [4.0, 50.35], go: "hygelac" },
+    { t: "ppl", s: "Angles", at: [9.6, 54.35], go: "offa" },
+    { t: "txt", s: "England: where", at: [-1.7, 54.3], cls: "plc" },
+    { t: "txt", s: "the poem was made", at: [-1.7, 53.95], cls: "plc" }
+  ],
+  n: [
+    ["What happens", `<i>Beowulf</i> was written in England, but none of it happens there. Its people are Danes, Geats, and Swedes, with Frisians and Franks to the south: peoples across the North Sea, near where the English came from.`, "plain"],
+    ["Who lives where", `<b>Danes:</b> Hrothgar's people, at Heorot. <b>Geats:</b> Beowulf's people. <b>Swedes:</b> the Geats' enemies to the north. The Geats are not Swedes: their land is part of Sweden today, but in the poem the Swedes are their enemies. Click a name on the map to go to its story.`],
+    ["How sure are we?", `The poem names peoples, not spots on a map. Where they lived comes from history, archaeology, and later Norse stories about the same kings.`, "lens"],
+    ["Think about it", `Why would an English poet tell a long story about Danish and Geatish heroes instead of English ones?`]
+  ],
+  see: { plot: ["who"], q: [1] },
+  src: [["Geats (Wikipedia)", "https://en.wikipedia.org/wiki/Geats"]] },
+
+{ grp: "poem", key: "heorot", zoom: [[8.0, 54.6], [16.0, 58.9]], title: "Beowulf Sails to Heorot", when: "Lines 194–228 and 1903–1913",
+  m: [
+    { t: "rt", c: "r", pts: [[11.62, 57.62], [11.88, 55.72]], bend: .22, lab: "to Heorot", at: [10.15, 56.75], a: "middle" },
+    { t: "rt", c: "o", pts: [[12.08, 55.74], [11.86, 57.6]], bend: .22, lab: "home", at: [12.75, 56.68], a: "middle" },
+    { t: "plc", s: "Heorot (Lejre?)", at: [11.97, 55.6], dx: 14, dy: 8, a: "start" },
+    { t: "ppl", s: "Geats", at: [13.7, 58.0] },
+    { t: "ppl", s: "Danes", at: [11.6, 55.25] }
+  ],
+  n: [
+    ["What happens", `Beowulf hears about Grendel and sails from Geatland to Denmark with fourteen companions. They sight land around the same hour on the second day (line 219). When the fights are over, they sail home the same way.`, "plain"],
+    ["How sure are we?", `The poem never says where Heorot stood. Danish legend put the hall of these kings at Lejre, on the island of Zealand, and archaeologists there found great halls. The oldest dates to the mid-500s, close to when the poem is set. Lejre is a strong guess, not proof.`, "lens"],
+    ["Think about it", `A coast guard stops the Geats the moment they land (lines 229–300). What does that tell you about strangers who arrive by sea?`]
+  ],
+  see: { plot: ["arrival", "home"], q: [6] },
+  src: [["Beowulf and Lejre, ed. John D. Niles", "https://www.brepols.net/products/IS-9782503527345-1"]] },
+
+{ grp: "poem", key: "finnsburg", hide: ["North Sea", "SWEDEN"], zoom: [[3.0, 51.9], [14.0, 57.2]], title: "A Song About Frisia", when: "Lines 1063–1159",
+  m: [
+    { t: "rt", c: "r", s: "dash", pts: [[11.1, 55.45], [6.4, 53.25]], bend: -.12, lab: "Hnæf's Danes visit Finn", at: [8.3, 55.95], a: "middle" },
+    { t: "q", s: "Finn's hall?", at: [6.0, 53.05], dx: 0, dy: 40, a: "middle" },
+    { t: "ppl", s: "Frisians", at: [5.2, 52.55] },
+    { t: "ppl", s: "Danes", at: [11.4, 55.15] }
+  ],
+  n: [
+    ["What happens", `At the feast after Grendel's death, Hrothgar's poet sings an old story. Danes visiting Finn, king of the Frisians, are attacked in his hall. Finn's queen, Hildeburh, is a Danish princess. She loses her brother and her son, burned on one pyre, and then her husband.`, "plain"],
+    ["Where", `Frisia was the coast of what are now the Netherlands and northwest Germany. Frisian is the closest living relative of English.`],
+    ["How sure are we?", `No one knows where Finn's hall stood. A scrap of another Old English poem, the Finnsburg Fragment, tells part of the same fight.`, "lens"],
+    ["Think about it", `Hildeburh was married to Finn to make peace. Beowulf predicts that another marriage made for peace will fail (lines 2020–2069). What do the two stories say about ending a feud with a wedding?`]
+  ],
+  see: { plot: ["grendel"], q: [12] },
+  src: [["Finnesburg Fragment (Wikipedia)", "https://en.wikipedia.org/wiki/Finnesburg_Fragment"], ["Frisian languages (Wikipedia)", "https://en.wikipedia.org/wiki/Frisian_languages"]] },
+
+{ grp: "poem", key: "offa", hide: ["SWEDEN"], zoom: [[-5.5, 50.6], [13.0, 57.4]], title: "Offa of the Angles", when: "Lines 1944–1962",
+  m: [
+    { t: "rt", c: "p", s: "dash", pts: [[9.55, 54.7], [-1.2, 52.75]], bend: -.14, lab: "claimed as an ancestor", at: [4.3, 55.35], a: "middle" },
+    { t: "plc", s: "Angel (Angeln)", at: [9.75, 54.65], dx: 14, dy: 30, a: "start" },
+    { t: "ppl", s: "Mercia", at: [-1.5, 52.72], a: "end" }
+  ],
+  n: [
+    ["What happens", `When Beowulf gets home, the poet sets Hygelac's good queen against a cruel one who had men killed for looking at her. She changed after she married Offa, a king the poet praises as wise and brave.`, "plain"],
+    ["Where", `The poem doesn't name Offa's people. Another Old English poem, <i>Widsith</i>, says "Offa ruled Angel," the Angles' homeland. The kings of Mercia, in the middle of England, counted Offa of Angel among their ancestors.`],
+    ["How sure are we?", `Many scholars think the poem's Offa is Offa of Angel, but not all agree. If he is, the poem here touches the English kings' own family tree.`, "lens"],
+    ["Think about it", `The most powerful English king of the late 700s was Offa of Mercia, who claimed this Offa as an ancestor. If a poet wanted to please him, what would this passage do?`]
+  ],
+  see: { plot: ["home"] },
+  src: [["Offa of Angel (Wikipedia)", "https://en.wikipedia.org/wiki/Offa_of_Angel"], ["Offa of Angel (Britannica)", "https://britannica.com/biography/Offa-of-Angel"]] },
+
+{ grp: "poem", key: "hygelac", zoom: [[1.5, 49.6], [15.5, 59.0]], title: "Hygelac's Last Raid", when: "Lines 1202–1214, 2354–2368, 2910–2921",
+  m: [
+    { t: "rt", c: "r", pts: [[11.55, 57.6], [10.9, 57.98], [8.4, 57.55], [6.9, 55.8], [5.6, 53.95], [4.45, 52.6], [4.35, 52.05], [5.95, 51.8]], lab: "Hygelac's fleet", at: [6.9, 56.9], a: "end" },
+    { t: "rt", c: "o", s: "dots", pts: [[4.0, 52.35], [4.9, 54.2], [7.2, 56.9], [10.4, 58.15], [11.5, 57.75]], lab: "the swim home", at: [5.0, 55.4], a: "end" },
+    { t: "plc", s: "Hygelac falls", at: [6.15, 51.75], dx: -14, dy: 26, a: "end" },
+    { t: "ppl", s: "Hetware", at: [7.3, 51.95], a: "start" },
+    { t: "ppl", s: "Frisians", at: [6.4, 53.0] },
+    { t: "ppl", s: "Franks", at: [4.4, 50.75] },
+    { t: "ppl", s: "Geats", at: [13.7, 58.0] }
+  ],
+  n: [
+    ["What happens", `Beowulf's king, Hygelac, sails south to raid the Frisians and is killed there. Beowulf escapes and, the poem says, swims home carrying thirty men's armor.`, "plain"],
+    ["Where", `Hygelac falls fighting the Hetware, a people of the lower Rhine (line 2916), with Franks and Frisians against him.`],
+    ["How sure are we?", `This raid is the one event in the poem that a writer of the time recorded. Gregory of Tours, a Frankish bishop writing later in the 500s, tells of a king Chlochilaich killed raiding Frankish land. Gregory calls him a Dane; later writers call him king of the Geats or the Goths.`, "lens"],
+    ["Think about it", `Gregory and the poet tell the same raid from opposite sides. Who is the hero in each version?`]
+  ],
+  see: { plot: ["dragon"] },
+  src: [["Hygelac (Wikipedia)", "https://en.wikipedia.org/wiki/Hygelac"], ["Thijs Porck on Hygelac", "https://thijsporck.com/2015/10/11/hygelac/"]] },
+
+{ grp: "poem", key: "swedes", hide: ["NORWAY"], zoom: [[10.8, 56.9], [19.0, 60.6]], title: "Geats Against Swedes", when: "Lines 2379–2396 and 2922–2998",
+  m: [
+    { t: "rt", c: "b", pts: [[17.25, 59.95], [14.25, 58.55]], bend: .2, lab: "Swedish raids", at: [14.4, 59.75], a: "middle" },
+    { t: "rt", c: "r", pts: [[14.15, 58.25], [17.35, 59.75]], bend: .2, lab: "Geat raids", at: [16.9, 58.7], a: "middle" },
+    { t: "plc", s: "Uppsala", at: [17.64, 59.86], dx: -14, dy: -12, a: "end" },
+    { t: "q", s: "battle on the ice?", at: [13.25, 58.95], dx: -24, dy: 8, a: "end" },
+    { t: "ppl", s: "Swedes", at: [15.6, 60.25] },
+    { t: "ppl", s: "Geats", at: [13.7, 57.85] }
+  ],
+  n: [
+    ["What happens", `Geats and Swedes raid each other for generations. In one raid the Geats kill the old Swedish king Ongentheow at Ravenswood. Later, as king, Beowulf helps the exiled Swedish prince Eadgils kill his uncle Onela and take the throne.`, "plain"],
+    ["Where", `The poem calls the Swedish royal family the Scylfings. Norse stories place these kings at Uppsala, north of Lake Mälaren.`],
+    ["How sure are we?", `Norse stories tell the same fight between Eadgils and Onela (Aðils and Áli) and set it on the ice of Lake Vänern. They remember no Geats in it. No one knows where Ravenswood was.`, "lens"],
+    ["Think about it", `Every attack in this feud pays back the one before. Where could it ever end?`]
+  ],
+  see: { plot: ["dragon"], q: [22] },
+  src: [["Battle on the Ice of Lake Vänern (Wikipedia)", "https://en.wikipedia.org/wiki/Battle_on_the_Ice_of_Lake_V%C3%A4nern"], ["Swedish–Geatish wars (Wikipedia)", "https://en.wikipedia.org/wiki/Swedish%E2%80%93Geatish_wars"]] },
+
+{ grp: "poem", key: "after", hide: ["GERMANY"], zoom: [[3.5, 52.6], [19.0, 60.6]], title: "After Beowulf", when: "Lines 2900–3027",
+  m: [
+    { t: "rt", c: "b", pts: [[17.0, 59.7], [14.3, 58.5]], bend: .18, lab: "Swedes", at: [16.4, 58.8], a: "middle" },
+    { t: "rt", c: "r", pts: [[6.0, 53.6], [5.6, 54.6], [7.6, 57.05], [10.4, 58.0], [11.55, 57.85]], lab: "Franks and Frisians", at: [6.2, 56.2], a: "end" },
+    { t: "ppl", s: "Geats", at: [13.7, 57.85] },
+    { t: "txt", s: "(Götaland today)", at: [13.7, 57.45], cls: "plc faint" }
+  ],
+  n: [
+    ["What happens", `With Beowulf dead, a messenger tells the Geats what is coming. The Franks and Frisians remember Hygelac's raid. The Swedes remember Ravenswood. Enemies will come from both sides.`, "plain"],
+    ["Where", `Beowulf asks for a barrow on a headland, Hronesness, "Whale's Headland," so sailors will see it (lines 2802–2808). No one knows where it was.`],
+    ["How sure are we?", `History has no record of the Geats being wiped out. Their land did end up inside Sweden, where it is still called Götaland, "land of the Geats." Historians argue over when and how.`, "lens"],
+    ["Think about it", `Is this ending a defeat for Beowulf, for the Geats, or for both?`]
+  ],
+  see: { plot: ["pyre"], q: [25, 26] },
+  src: [["Sweden in the Viking Age (Britannica)", "https://www.britannica.com/place/Sweden/The-Viking-Age"], ["Geats (Wikipedia)", "https://en.wikipedia.org/wiki/Geats"]] },
+
+/* ---------- history ---------- */
+{ grp: "history", key: "rome", hide: ["WALES", "ENGLAND"], title: "Before English: Rome and the Britons", when: "AD 43 to about 410",
+  m: [
+    { t: "rt", c: "k", pts: [[4.6, 46.3], [2.6, 49.0], [1.33, 51.25]], lab: "Rome invades, AD 43", at: [2.2, 47.9], a: "end" },
+    { t: "wall", pts: [[-3.2, 54.95], [-2.6, 54.98], [-2.0, 55.0], [-1.53, 54.99]] },
+    { t: "txt", s: "Hadrian's Wall", at: [-4.3, 55.15], cls: "plc", a: "end" },
+    { t: "border", c: "k", pts: [[4.25, 52.15], [5.1, 51.98], [5.9, 51.86], [6.5, 51.66], [6.75, 51.25], [6.95, 50.94], [7.25, 50.6], [7.6, 50.36]] },
+    { t: "txt", s: "Rome's border:", at: [7.5, 50.15], cls: "plc", a: "start" },
+    { t: "txt", s: "the Rhine", at: [7.5, 49.8], cls: "plc", a: "start" },
+    { t: "ppl", s: "Britons", at: [-2.4, 52.5] },
+    { t: "ppl", s: "Germanic", at: [9.6, 53.6] },
+    { t: "ppl", s: "peoples", at: [9.6, 53.2] }
+  ],
+  n: [
+    ["What happened", `Rome conquered most of Britain in AD 43 and ruled it until about 410. The Britons spoke a Celtic language, the ancestor of Welsh. Across the North Sea, Germanic peoples lived just outside Rome's border on the Rhine.`, "plain"],
+    ["Words it left us", `English had Latin words before it reached Britain. Germanic traders and soldiers picked them up from Romans on the continent: <i>street</i> (Latin <i>strata</i>), <i>wine</i> (<i>vinum</i>), <i>cheese</i> (<i>caseus</i>), <i>kitchen</i> (<i>coquina</i>).`, "lens"],
+    ["How sure are we?", `Rome left good records. After Roman rule ended, Britain wrote down very little for about two centuries, so the coming of the English is hard to trace.`],
+    ["Think about it", `Look at the first Latin words in English: street, wine, cheese, kitchen. What do they tell you about how Romans and Germanic peoples met?`]
+  ],
+  src: [["The Legacy of Latin: Old English", "https://ecampusontario.pressbooks.pub/greeklatinroots/chapter/16-legacy-of-latin-old-english/"]] },
+
+{ grp: "history", key: "settlers", hide: ["ENGLAND", "NETHERLANDS", "GERMANY"], zoom: [[-6.0, 49.9], [11.0, 57.0]], title: "Angles, Saxons, and Jutes", when: "About 450 to 600",
+  m: [
+    { t: "rt", c: "r", pts: [[9.3, 54.75], [5.0, 55.6], [-1.45, 55.1]], lab: "Angles", at: [3.6, 55.85], a: "middle" },
+    { t: "rt", c: "r", pts: [[9.3, 54.6], [3.6, 54.2], [-0.1, 53.65]] },
+    { t: "rt", c: "r", pts: [[9.3, 54.5], [4.6, 53.4], [1.75, 52.65]] },
+    { t: "rt", c: "b", pts: [[8.4, 53.55], [4.4, 52.5], [1.0, 51.78]], lab: "Saxons", at: [2.9, 51.45], a: "start" },
+    { t: "rt", c: "b", pts: [[8.4, 53.45], [3.0, 51.1], [0.1, 50.78]] },
+    { t: "rt", c: "g", pts: [[8.6, 56.1], [4.0, 54.0], [1.5, 51.45]], lab: "Jutes", at: [5.6, 55.05], a: "middle" },
+    { t: "ppl", s: "Northumbria", at: [-2.5, 55.55] },
+    { t: "ppl", s: "Mercia", at: [-1.9, 52.75] },
+    { t: "ppl", s: "East Anglia", at: [1.85, 52.25], a: "start" },
+    { t: "ppl", s: "Essex", at: [0.4, 51.95], a: "end" },
+    { t: "ppl", s: "Kent", at: [0.75, 51.05] },
+    { t: "ppl", s: "Sussex", at: [-0.5, 50.6], a: "end" },
+    { t: "ppl", s: "Wessex", at: [-2.15, 51.25] },
+    { t: "plc", s: "Angel", at: [9.75, 54.65], dx: 14, dy: 10, a: "start" },
+    { t: "ppl", s: "Frisians", at: [6.2, 53.25] }
+  ],
+  n: [
+    ["What happened", `As Roman rule ended, people from across the North Sea settled in Britain. In 731 the monk Bede named three peoples: Jutes in Kent, Saxons in Essex, Sussex, and Wessex, and Angles in East Anglia, Mercia, and Northumbria. He says Angel, the Angles' homeland, still stood empty in his day. Frisians came too.`, "plain"],
+    ["Words it left us", `English itself. The settlers' speech became Old English, the language of <i>Beowulf</i>. <i>England</i> is <i>Engla land</i>, "land of the Angles."`, "lens"],
+    ["How sure are we?", `A 2022 study of ancient DNA found that people buried in eastern England in these years got up to 76% of their ancestry from the continent's North Sea coast. That points to a mass migration, not just a few new rulers.`],
+    ["Think about it", `Bede wrote almost 300 years after the first settlers came. How might he have known where they came from? How far would you trust him?`]
+  ],
+  src: [["Bede, Ecclesiastical History, Book 1, Chapter 15", "https://sacred-texts.com/chr/bede/hist017.htm"], ["Gretzinger and others, Nature (2022)", "https://doi.org/10.1038/s41586-022-05247-2"]] },
+
+{ grp: "history", key: "britons", hide: ["WALES", "NETHERLANDS"], zoom: [[-8.0, 47.4], [3.0, 55.0]], title: "The Britons Move West", when: "About 450 to 600",
+  m: [
+    { t: "rt", c: "g", pts: [[-4.6, 50.45], [-4.9, 49.4], [-3.6, 48.6]], lab: "to Armorica", at: [-5.4, 49.35], a: "end" },
+    { t: "ppl", s: "Wales", at: [-3.75, 52.4] },
+    { t: "ppl", s: "Cornwall", at: [-4.6, 50.7], a: "end" },
+    { t: "ppl", s: "Brittany", at: [-3.9, 48.05] },
+    { t: "txt", s: "the English spread west", at: [-0.6, 53.1], cls: "plc faint" }
+  ],
+  n: [
+    ["What happened", `As the English spread, the Britons held on in the west: Wales, Cornwall, and the northwest. Some sailed south to Armorica, which took their name: Brittany.`, "plain"],
+    ["Words it left us", `Very few. English kept Celtic names for places: Thames, Dover, York, and many rivers called Avon. <i>Avon</i> was the Britons' word for "river," so the River Avon is the River River.`, "lens"],
+    ["How sure are we?", `Their languages still live: Welsh in Wales and Breton in Brittany, with Cornish being revived. Breton shares its basic words with Welsh and Cornish.`],
+    ["Think about it", `English took hundreds of words from Latin, Norse, and French, but only a handful from the Britons who lived beside it. Why might that be?`]
+  ],
+  src: [["Breton language (Britannica)", "https://www.britannica.com/topic/Breton-language"], ["River Avon, Warwickshire (Wikipedia)", "https://en.wikipedia.org/wiki/Warwickshire_Avon"]] },
+
+{ grp: "history", key: "missions", title: "Missionaries Bring Latin and Writing", when: "597 and 635",
+  m: [
+    { t: "rt", c: "p", pts: [[4.2, 46.3], [2.9, 49.3], [1.33, 51.3]], lab: "Augustine, from Rome, 597", at: [2.5, 47.85], a: "end" },
+    { t: "rt", c: "g", pts: [[-6.3, 56.3], [-1.9, 55.66]], bend: -.18, lab: "Aidan, 635", at: [-4.0, 56.75], a: "middle" },
+    { t: "plc", s: "Canterbury", at: [1.08, 51.28], dx: -14, dy: 26, a: "end" },
+    { t: "plc", s: "Iona", at: [-6.41, 56.33], dx: -14, dy: 6, a: "end" },
+    { t: "plc", s: "Lindisfarne", at: [-1.8, 55.68], dx: 14, dy: 6, a: "start" }
+  ],
+  n: [
+    ["What happened", `In 597 Pope Gregory sent the monk Augustine from Rome to Kent, and he based his church at Canterbury. In 635 the Irish monk Aidan came from the island of Iona and founded a monastery on Lindisfarne. In the 600s the English kingdoms became Christian.`, "plain"],
+    ["Words it left us", `Church words from Latin: <i>bishop</i>, <i>priest</i>, <i>nun</i>, <i>angel</i>, <i>school</i>. The monks also brought the Latin alphabet. Before them, English was written, if at all, in runes, like the ones over each quote on this page.`, "lens"],
+    ["How sure are we?", `<i>Beowulf</i> came out of this world. Christians wrote it down, about heroes who lived before their people were Christian. At line 175 the Danes pray at pagan shrines.`],
+    ["Think about it", `The poet is a Christian telling a story about pagans he admires. Find one place where he judges them, and one where he seems to forgive them.`]
+  ],
+  see: { plot: ["heorot"] },
+  src: [["Early medieval religion (English Heritage)", "https://www.english-heritage.org.uk/learn/story-of-england/early-medieval/religion/"]] },
+
+{ grp: "history", key: "raids", hide: ["DENMARK", "SCOTLAND"], zoom: [[-6.0, 54.0], [9.0, 61.0]], title: "Vikings Raid Lindisfarne", when: "793",
+  m: [
+    { t: "rt", c: "r", s: "dash", pts: [[5.0, 60.3], [-1.6, 55.75]], bend: .1, lab: "raiders, 793", at: [1.3, 58.75], a: "middle" },
+    { t: "plc", s: "Lindisfarne", at: [-1.8, 55.68], dx: -14, dy: 28, a: "end" }
+  ],
+  n: [
+    ["What happened", `In 793 raiders from Scandinavia sacked the monastery on Lindisfarne. English writers called it God's punishment. Raids on coasts and monasteries went on for decades.`, "plain"],
+    ["Words it left us", `None yet. Raiders carry things off; settlers leave words. That comes next.`, "lens"],
+    ["How sure are we?", `Historians think these first raiders came from western Norway. English records just call them heathens or Northmen.`],
+    ["Think about it", `<i>Beowulf</i> praises Danish kings. Our only copy was made around 1000, when Danish armies were attacking England again. Why might English readers still want this story?`]
+  ],
+  src: [["Viking Raids in Britain (World History Encyclopedia)", "https://www.worldhistory.org/article/1197/viking-raids-in-britain/"]] },
+
+{ grp: "history", key: "danelaw", hide: ["GERMANY"], zoom: [[-5.0, 50.6], [10.0, 57.0]], title: "The Great Army and the Danelaw", when: "865 to 878",
+  m: [
+    { t: "rt", c: "r", pts: [[8.3, 55.75], [4.6, 54.4], [1.75, 52.7]], lab: "Great Army, 865", at: [5.0, 55.1], a: "middle" },
+    { t: "border", c: "k", s: "dash", pts: [[0.3, 51.5], [-0.05, 51.6], [-0.4, 51.9], [-0.47, 52.14], [-0.85, 52.07], [-1.34, 52.51], [-2.2, 52.95], [-2.9, 53.35]] },
+    { t: "ppl", s: "Danelaw", at: [0.0, 53.35] },
+    { t: "ppl", s: "Wessex", at: [-2.4, 51.5] },
+    { t: "plc", s: "York", at: [-1.08, 53.96], dx: -14, dy: -10, a: "end" },
+    { t: "plc", s: "Whitby", at: [-0.61, 54.49], dx: 14, dy: -6, a: "start" },
+    { t: "plc", s: "Derby", at: [-1.48, 52.92], dx: -14, dy: 8, a: "end" },
+    { t: "plc", s: "Edington, 878", at: [-2.1, 51.27], dx: -14, dy: 28, a: "end" }
+  ],
+  n: [
+    ["What happened", `In 865 a large army, mostly Danes, landed in East Anglia to conquer, not just raid. It took York and overran three of the four English kingdoms before Alfred of Wessex beat it at Edington in 878. Under the peace that followed, Danes settled the north and east, later called the Danelaw.`, "plain"],
+    ["Words it left us", `Old Norse was close enough to Old English that neighbors could partly understand each other. English took <i>sky</i>, <i>egg</i>, <i>skin</i>, <i>window</i> ("wind-eye"), and even <i>they</i>, <i>them</i>, and <i>their</i>. Towns ending in -by, like Derby and Whitby, have Norse names.`, "lens"],
+    ["How sure are we?", `The peace treaty set the border along the Thames, the River Lea, and the Ouse, then along Watling Street, an old Roman road. The line on this map is rough.`],
+    ["Think about it", `English borrowed <i>they</i>, <i>them</i>, and <i>their</i> from Norse. Why would a language borrow words that small and that common?`]
+  ],
+  src: [["Great Heathen Army (Wikipedia)", "https://en.wikipedia.org/wiki/Great_Heathen_Army"], ["Language and runes (University of Nottingham)", "https://www.nottingham.ac.uk/manuscriptsandspecialcollections/documents/exhibitions/danelaw-saga/ds-language-and-runes.pdf"]] },
+
+{ grp: "history", key: "normandy", hide: ["WALES", "FRANCE"], zoom: [[-2.0, 48.3], [11.0, 56.6]], title: "Northmen Become Normans", when: "911",
+  m: [
+    { t: "rt", c: "r", pts: [[8.4, 55.5], [7.4, 54.3], [5.4, 53.65], [3.5, 52.3], [2.0, 51.25], [0.8, 50.35], [0.15, 49.55], [0.95, 49.45]], lab: "Rollo's Northmen", at: [3.3, 53.3], a: "end" },
+    { t: "plc", s: "Rouen", at: [1.09, 49.44], dx: 14, dy: 8, a: "start" },
+    { t: "ppl", s: "Normandy", at: [0.1, 48.85] }
+  ],
+  n: [
+    ["What happened", `Vikings raided France too. In 911 the French king gave the Viking leader Rollo land around Rouen in return for his loyalty. His people settled, became Christian, and within a few generations spoke French.`, "plain"],
+    ["Words it left us", `A name: Normandy, land of the Northmen. The French these Normans spoke is the French that crossed to England in 1066.`, "lens"],
+    ["How sure are we?", `Writers then used "Danes" and "Northmen" for all these raiders, so we can't always tell where a band came from. Most of Rollo's settlers seem to have come from Denmark, some from Norway.`],
+    ["Think about it", `The Normans who took England in 1066 were descended from Vikings, but they spoke French. Which mattered more for English: their ancestors or their language?`]
+  ],
+  src: [["Treaty of Saint-Clair-sur-Epte (Wikipedia)", "https://en.wikipedia.org/wiki/Treaty_of_Saint-Clair-sur-Epte"], ["Normans (Wikipedia)", "https://en.wikipedia.org/wiki/Normans"]] },
+
+{ grp: "history", key: "conquest", zoom: [[-2.5, 48.4], [4.5, 52.4]], title: "The Norman Conquest", when: "1066",
+  m: [
+    { t: "rt", c: "r", pts: [[1.6, 50.2], [0.38, 50.76]], bend: -.15, lab: "William, 1066", at: [2.2, 50.55], a: "start" },
+    { t: "plc", s: "Pevensey", at: [0.33, 50.82], dx: -14, dy: 26, a: "end" },
+    { t: "plc", s: "Hastings", at: [0.49, 50.91], dx: 12, dy: -12, a: "start" },
+    { t: "ppl", s: "Normandy", at: [0.1, 48.85] }
+  ],
+  n: [
+    ["What happened", `In 1066 William, Duke of Normandy, landed at Pevensey and defeated the English king Harold at the Battle of Hastings. For about three hundred years England's kings, courts, and nobles spoke French, while most people kept speaking English.`, "plain"],
+    ["Words it left us", `Farm animals kept their English names, but the meat on a lord's table got French ones: cow and <i>beef</i>, pig and <i>pork</i>, sheep and <i>mutton</i>. So did the law: <i>court</i>, <i>judge</i>, <i>jury</i>, <i>crime</i>.`, "lens"],
+    ["How sure are we?", `The pairs are real. The tidy story behind them, Saxon farmers and Norman diners, was made famous by Walter Scott's novel <i>Ivanhoe</i>.`],
+    ["Think about it", `The English of <i>Beowulf</i> and the English of <i>Macbeth</i> are very different. Using this map, list what happened to the language in between.`]
+  ],
+  src: [["How English Got Frenchified (Merriam-Webster)", "https://merriam-webster.com/wordplay/norman-conquest-new-english-words"]] }
+];
+
 const IMG = {"barrow-arch": "/beowulf/img/barrow-arch.webp", "boar-crests": "/beowulf/img/boar-crests.webp", "creation-song": "/beowulf/img/creation-song.webp", "dragon-fire": "/beowulf/img/dragon-fire.webp", "grendel-arm": "/beowulf/img/grendel-arm.webp", "grendel-sleepers": "/beowulf/img/grendel-sleepers.webp", "hilt-runes": "/beowulf/img/hilt-runes.webp", "mere-fight": "/beowulf/img/mere-fight.webp", "scyld-funeral": "/beowulf/img/scyld-funeral.webp", "the-cup": "/beowulf/img/the-cup.webp", "the-dive": "/beowulf/img/the-dive.webp"};
 const THUMB = {"jbn9_IKA3ow": "/beowulf/img/thumb-jbn9_IKA3ow.webp", "YPdoiwnX-s0": "/beowulf/img/thumb-YPdoiwnX-s0.webp", "1HJfh8NYtgA": "/beowulf/img/thumb-1HJfh8NYtgA.webp", "-oecDE3nvEo": "/beowulf/img/thumb--oecDE3nvEo.webp", "kdHMS2IKBnU": "/beowulf/img/thumb-kdHMS2IKBnU.webp", "cGI3xroU8kI": "/beowulf/img/thumb-cGI3xroU8kI.webp", "SFPBJRkFVTc": "/beowulf/img/thumb-SFPBJRkFVTc.webp", "Ve7JLIYnuD0": "/beowulf/img/thumb-Ve7JLIYnuD0.webp", "0qIEh90lzdA": "/beowulf/img/thumb-0qIEh90lzdA.webp", "842OX2_vCic": "/beowulf/img/thumb-842OX2_vCic.webp", "8kEYYOQpTVQ": "/beowulf/img/thumb-8kEYYOQpTVQ.webp", "Ale5ddAbdEg": "/beowulf/img/thumb-Ale5ddAbdEg.webp", "DcqMp_D5pdE": "/beowulf/img/thumb-DcqMp_D5pdE.webp", "QT5nja2Wy28": "/beowulf/img/thumb-QT5nja2Wy28.webp", "m9Dagt3SWoo": "/beowulf/img/thumb-m9Dagt3SWoo.webp", "sEaRBAT0TLs": "/beowulf/img/thumb-sEaRBAT0TLs.webp", "xBswLxJLri0": "/beowulf/img/thumb-xBswLxJLri0.webp"};
 
@@ -859,8 +1189,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const ORN = { l: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJyZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNmUwOWEiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjY2ZhMDQyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2E1NTE5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnICBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNNDAsMTMgQzMwLDYgMTgsNCAxMCw5IEM0LDEzIDYsMjIgMTMsMjIgQzE4LDIyIDIwLDE2IDE1LDE1IEMxMiwxNSAxMiwxOCAxNCwxOCBDOSwxNiAxMiwxMCAxOCwxMCBDMjYsMTAgMzIsMTIgNDAsMTcgWiIgZmlsbD0idXJsKCNicmcpIiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMi40Ii8+CjxwYXRoIGQ9Ik0wLDM0IEMxMCwzMyAxNiwyOCAyMiwyMiBDMjgsMTUgMzgsMTEgNTAsMTIgQzYwLDEzIDY2LDE3IDcyLDIwIEM4MiwyMCA5NiwxOSAxMDYsMjIgQzExMiwyNCAxMTUsMTggMTExLDE0IEMxMDcsMTEgMTAyLDEzIDEwNCwxNyBDOTgsMjEgOTAsMjQgODIsMjcgTDY0LDM3IEw4NCw0NCBDOTQsNDYgMTA0LDQ5IDEwOSw1NSBDMTEzLDYwIDEwOSw2NSAxMDQsNjMgQzEwMCw2MSAxMDIsNTYgMTA2LDU4IEM5OSw1NyA5Miw1NiA4NCw1NSBDNzIsNTUgNjAsNTMgNTAsNTEgQzM4LDUwIDI0LDQ4IDAsNDggWiIgZmlsbD0idXJsKCNicmcpIiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMi42Ii8+CjxwYXRoIGQ9Ik03NiwzMCBMNzksMzQuNSBMODIsMjguNiBaIE04NSwyNi40IEw4OCwzMSBMOTEsMjUuNCBaIE03Nyw0Mi41IEw4MCwzOC41IEw4Myw0My42IFogTTg2LDQ1IEw4OSw0MSBMOTIsNDYuNiBaIiBmaWxsPSIjZjhlY2M0IiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMSIvPgo8cGF0aCBkPSJNNjgsMjIgQzYwLDE2IDQ4LDE2IDQwLDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTgwLDI0IEM4OCwyMyA5NiwyMiAxMDQsMjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNNzgsNDkgQzg4LDUxIDk4LDUzIDEwNiw1NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik0yMiw0MCBDMzAsMzggNDAsMzggNDgsNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTTQ0LDI2IEM1MCwxOSA2MCwxOSA2NiwyNSBDNjAsMzAgNTAsMzEgNDQsMjYgWiIgZmlsbD0iI2Y3ZWJjOCIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjIiLz4KPGNpcmNsZSBjeD0iNTciIGN5PSIyNSIgcj0iMy4yIiBmaWxsPSIjOGUyYTI0IiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0yNCwzMCBDMzAsMjcgMzYsMjYgNDIsMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjQ0LDIwMCwuNikiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxwYXRoIGQ9Ik03NiwyNCBDODQsMjQgOTQsMjQgMTAyLDI2IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI0NCwyMDAsLjU1KSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KPC9nPjwvc3ZnPg==", r: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiIHdpZHRoPSIxMjAiIGhlaWdodD0iODAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImJsZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNmUwOWEiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjY2ZhMDQyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2E1NTE5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMCwwKSBzY2FsZSgtMSwxKSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTQwLDEzIEMzMCw2IDE4LDQgMTAsOSBDNCwxMyA2LDIyIDEzLDIyIEMxOCwyMiAyMCwxNiAxNSwxNSBDMTIsMTUgMTIsMTggMTQsMTggQzksMTYgMTIsMTAgMTgsMTAgQzI2LDEwIDMyLDEyIDQwLDE3IFoiIGZpbGw9InVybCgjYmxnKSIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjIuNCIvPgo8cGF0aCBkPSJNMCwzNCBDMTAsMzMgMTYsMjggMjIsMjIgQzI4LDE1IDM4LDExIDUwLDEyIEM2MCwxMyA2NiwxNyA3MiwyMCBDODIsMjAgOTYsMTkgMTA2LDIyIEMxMTIsMjQgMTE1LDE4IDExMSwxNCBDMTA3LDExIDEwMiwxMyAxMDQsMTcgQzk4LDIxIDkwLDI0IDgyLDI3IEw2NCwzNyBMODQsNDQgQzk0LDQ2IDEwNCw0OSAxMDksNTUgQzExMyw2MCAxMDksNjUgMTA0LDYzIEMxMDAsNjEgMTAyLDU2IDEwNiw1OCBDOTksNTcgOTIsNTYgODQsNTUgQzcyLDU1IDYwLDUzIDUwLDUxIEMzOCw1MCAyNCw0OCAwLDQ4IFoiIGZpbGw9InVybCgjYmxnKSIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjIuNiIvPgo8cGF0aCBkPSJNNzYsMzAgTDc5LDM0LjUgTDgyLDI4LjYgWiBNODUsMjYuNCBMODgsMzEgTDkxLDI1LjQgWiBNNzcsNDIuNSBMODAsMzguNSBMODMsNDMuNiBaIE04Niw0NSBMODksNDEgTDkyLDQ2LjYgWiIgZmlsbD0iI2Y4ZWNjNCIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjEiLz4KPHBhdGggZD0iTTY4LDIyIEM2MCwxNiA0OCwxNiA0MCwyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjEuNiIvPjxwYXRoIGQ9Ik04MCwyNCBDODgsMjMgOTYsMjIgMTA0LDIxIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTc4LDQ5IEM4OCw1MSA5OCw1MyAxMDYsNTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz48cGF0aCBkPSJNMjIsNDAgQzMwLDM4IDQwLDM4IDQ4LDQyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNDBkMDciIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik00NCwyNiBDNTAsMTkgNjAsMTkgNjYsMjUgQzYwLDMwIDUwLDMxIDQ0LDI2IFoiIGZpbGw9IiNmN2ViYzgiIHN0cm9rZT0iIzE0MGQwNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjU3IiBjeT0iMjUiIHI9IjMuMiIgZmlsbD0iIzhlMmEyNCIgc3Ryb2tlPSIjMTQwZDA3IiBzdHJva2Utd2lkdGg9IjEuMiIvPgo8cGF0aCBkPSJNMjQsMzAgQzMwLDI3IDM2LDI2IDQyLDI4IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI0NCwyMDAsLjYpIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8cGF0aCBkPSJNNzYsMjQgQzg0LDI0IDk0LDI0IDEwMiwyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDI1NSwyNDQsMjAwLC41NSkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjwvZz48L3N2Zz4=" };
 const TAIL = `<div class="tail" aria-hidden="true"><img src="${ORN.l}" alt=""><div class="band"></div><img src="${ORN.r}" alt=""></div>`;
 const SLADE = `Old English text: Benjamin Slade's edition at <a href="https://heorot.dk/beowulf-rede-text.html" target="_blank" rel="noopener">heorot.dk</a>, shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, with long æ written ǽ and a few readings from other editions. Glosses and plain-English versions written for this page.`;
-const VIEWS = { plot: PLOT, quotes: Q, sleep: SLEEP, watch: WATCH };
-let view = "plot", idx = { plot: 0, quotes: 0, sleep: 0, watch: 0 };
+const VIEWS = { plot: PLOT, map: MAP, quotes: Q, sleep: SLEEP, watch: WATCH };
+let view = "plot", idx = { plot: 0, map: 0, quotes: 0, sleep: 0, watch: 0 };
 
 /* Old English letters to Anglo-Saxon runes (futhorc), for the running head */
 function runes(t) {
@@ -977,6 +1307,152 @@ function play(id) {
   box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${s}" title="${esc(d.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 }
 
+
+/* ---------- map ---------- */
+const mapXY = (() => {
+  const r = Math.PI / 180, f0 = MAPP.par[0] * r, f1 = MAPP.par[1] * r;
+  const ty = f => Math.tan((Math.PI / 2 + f) / 2);
+  const n = Math.log(Math.cos(f0) / Math.cos(f1)) / Math.log(ty(f1) / ty(f0));
+  const F = Math.cos(f0) * Math.pow(ty(f0), n) / n;
+  return ([lon, lat]) => {
+    const l = (lon + MAPP.rot) * r, rho = F / Math.pow(ty(lat * r), n);
+    return [MAPP.tx + MAPP.k * rho * Math.sin(n * l), MAPP.ty - MAPP.k * (F - rho * Math.cos(n * l))];
+  };
+})();
+const f1 = v => Math.round(v * 10) / 10;
+const MAPCOL = { r: "#a8361f", b: "#2b5a73", g: "#4a6a22", p: "#6d3b6a", k: "#3c2c18", o: "#9a5b0e", x: "#8d7d5b" };
+const mapKey = k => MAP.findIndex(d => d.key === k);
+let mapModern = true, mapVB = null, MAPBASE = null;
+// The base map loads once as a file, then sits inside the map so its coastlines stay thin when a stop zooms in.
+function mapBase(svg) {
+  if (MAPBASE === null) {
+    MAPBASE = fetch("/beowulf/img/map-base.svg").then(r => r.ok ? r.text() : "").then(t => {
+      const m = t.match(/<svg[^>]*>([\s\S]*)<\/svg>/);
+      return m ? m[1].replace(/<!--[\s\S]*?-->/g, "") : "";
+    }).catch(() => "");
+  }
+  MAPBASE.then(inner => {
+    const img = svg.isConnected && svg.querySelector("image.base");
+    if (!inner || !img) return;
+    img.insertAdjacentHTML("afterend", `<g class="base">${inner}</g>`);
+    img.remove();
+  });
+}
+
+// The part of the map a stop shows: a longitude/latitude box, widened to the map's shape and kept inside it.
+function mapBox(z) {
+  const { W, H } = MAPP;
+  if (!z) return [0, 0, W, H];
+  const [[w, s], [e, n]] = z, pts = [];
+  for (let k = 0; k <= 8; k++) { const lon = w + (e - w) * k / 8, lat = s + (n - s) * k / 8; pts.push([lon, s], [lon, n], [w, lat], [e, lat]); }
+  const xy = pts.map(mapXY), xs = xy.map(p => p[0]), ys = xy.map(p => p[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  let bw = x1 - x0, bh = y1 - y0;
+  if (bw / bh > W / H) { const nh = bw * H / W; y0 -= (nh - bh) / 2; bh = nh; } else { const nw = bh * W / H; x0 -= (nw - bw) / 2; bw = nw; }
+  if (bw >= W) return [0, 0, W, H];
+  x0 = Math.min(Math.max(x0, 0), W - bw); y0 = Math.min(Math.max(y0, 0), H - bh);
+  return [x0, y0, bw, bh].map(f1);
+}
+function mapPath(pts, bend) {
+  const p = pts.map(mapXY);
+  if (p.length === 2) {
+    const [[x0, y0], [x1, y1]] = p, b = bend || 0;
+    const cx = (x0 + x1) / 2 - (y1 - y0) * b, cy = (y0 + y1) / 2 + (x1 - x0) * b;
+    return `M${f1(x0)} ${f1(y0)}Q${f1(cx)} ${f1(cy)} ${f1(x1)} ${f1(y1)}`;
+  }
+  let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c;
+    d += `C${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)} ${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`;
+  }
+  return d;
+}
+function mapText(s, [x, y], cls, a, go) {
+  const t = `<text class="${cls}" x="${f1(x)}" y="${f1(y)}" text-anchor="${a || "middle"}">${esc(s)}</text>`;
+  return go ? `<g class="go" data-go="map:${mapKey(go)}" role="link" tabindex="0" aria-label="${esc(s)}: go to its story">${t}</g>` : t;
+}
+function mapItems(list, past, z) {
+  let rt = "", lab = "";
+  list.forEach(it => {
+    if (it.t === "rt") {
+      const cls = it.s === "dash" ? "dash fade" : it.s === "dots" ? "dots fade" : past ? "" : "draw";
+      rt += `<path class="rt c-${it.c} ${cls}" data-c="${it.c}" d="${mapPath(it.pts, it.bend)}"${past || it.s ? ` marker-end="url(#ah-${past ? "x" : it.c})"` : ""}/>`;
+      if (it.lab && !past) lab += `<g class="lab">${mapText(it.lab, mapXY(it.at), `rl c-${it.c}`, it.a)}</g>`;
+    }
+    if (past) return;
+    if (it.t === "wall") rt += `<path class="wall" d="${mapPath(it.pts)}"/>`;
+    if (it.t === "border") rt += `<path class="line c-${it.c}${it.s === "dash" ? " dash" : ""}" d="${mapPath(it.pts)}"/>`;
+    if (it.t === "ppl" || it.t === "txt") lab += `<g class="lab">${mapText(it.s, mapXY(it.at), it.t === "ppl" ? "ppl" : it.cls || "plc", it.a, it.go)}</g>`;
+    if (it.t === "plc" || it.t === "q") {
+      const [x, y] = mapXY(it.at);
+      const mark = it.t === "q" ? `<circle class="qm" cx="${f1(x)}" cy="${f1(y)}" r="${f1(13 / z)}"/><text x="${f1(x)}" y="${f1(y + 8 / z)}" text-anchor="middle">?</text>` : `<circle class="dot" cx="${f1(x)}" cy="${f1(y)}" r="${f1(8 / z)}"/>`;
+      lab += `<g class="lab">${mark}${mapText(it.s, [x + (it.dx || 0) / z, y + (it.dy || 0) / z], "plc", it.a || "start", it.go)}</g>`;
+    }
+  });
+  return { rt, lab };
+}
+function mapSVG(d, i, vb) {
+  const z = MAPP.W / vb[2], hide = d.hide || [];
+  const heads = Object.entries(MAPCOL).map(([c, v]) => `<marker id="ah-${c}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="${v}"/></marker>`).join("");
+  const past = d.grp === "history" ? MAP.slice(0, i).filter(s => s.grp === "history").map(s => mapItems(s.m, true, z).rt).join("") : "";
+  const now = mapItems(d.m, false, z);
+  const modern = MODERN.filter(([s]) => !hide.includes(s)).map(([s, lon, lat]) => mapText(s, mapXY([lon, lat]), "", "middle")).join("");
+  const [sx, sy] = mapXY([SEAS[0][1], SEAS[0][2]]);
+  const seas = SEAS.filter(([s]) => !hide.includes(s)).map(([s, lon, lat]) => mapText(s, mapXY([lon, lat]), "sea", "middle")).join("") +
+    (hide.includes("North Sea") ? "" : mapText("hronrād, “whale-road”", [sx, sy + 28 / z], "sea sub", "middle"));
+  const desc = d.m.filter(it => it.t === "rt" && it.lab).map(it => it.lab).join("; ");
+  return `<svg class="mapsvg${mapModern ? "" : " nomodern"}" viewBox="${vb.join(" ")}" style="--z:${Math.round(z * 1000) / 1000}" role="img" aria-label="Map: ${esc(d.title)}${desc ? `. Routes: ${esc(desc)}` : ""}">
+    <defs>${heads}</defs>
+    <image class="base" href="/beowulf/img/map-base.svg" width="${MAPP.W}" height="${MAPP.H}"/>
+    <g class="modern">${modern}</g><g class="sea">${seas}</g>
+    <g class="past">${past}</g><g>${now.rt}</g><g>${now.lab}</g></svg>`;
+}
+function renderMap(d, i) {
+  $("loc").textContent = "";
+  $("who").textContent = "";
+  const vb = mapBox(d.zoom), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const key = `<div class="mapkey"><span><span class="sw"></span>sources agree</span><span><span class="sw d"></span>a best guess</span>${d.m.some(it => it.s === "dots") ? `<span><span class="sw o"></span>the poem's claim</span>` : ""}<span>Coastlines are today's.</span><button type="button" class="btn" id="mapmodern" aria-pressed="${mapModern}">Today's countries</button></div>`;
+  $("left").innerHTML = `<p class="kicker">Map · ${d.grp === "poem" ? "The poem" : "History"} · ${d.when}</p><h2 class="maph">${d.title}</h2>` +
+    `<figure class="plate mapplate">${frame(mapSVG(d, i, vb))}${key}</figure>`;
+  const svg = $("left").querySelector(".mapsvg");
+  mapBase(svg);
+  // Glide from the last view to this one.
+  if (mapVB && !still && mapVB.join() !== vb.join()) {
+    const from = mapVB, t0 = performance.now(), dur = 650;
+    const step = t => {
+      if (!svg.isConnected) return;
+      const k = Math.min(1, Math.max(0, (t - t0) / dur)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const cur = from.map((v, j) => v + (vb[j] - v) * e);
+      svg.setAttribute("viewBox", cur.map(f1).join(" "));
+      svg.style.setProperty("--z", MAPP.W / cur[2]);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    svg.setAttribute("viewBox", from.join(" "));
+    svg.style.setProperty("--z", MAPP.W / from[2]);
+    requestAnimationFrame(step);
+  }
+  mapVB = vb;
+  svg.querySelectorAll(".rt.draw").forEach((p, k) => {
+    const len = Math.ceil(p.getTotalLength());
+    p.style.setProperty("--len", len);
+    p.style.animationDelay = `${0.35 + k * 0.25}s`;
+    const done = () => { p.setAttribute("marker-end", `url(#ah-${p.dataset.c})`); p.classList.remove("draw"); };
+    if (still) done(); else p.addEventListener("animationend", done, { once: true });
+  });
+  $("mapmodern").onclick = e => {
+    mapModern = !mapModern;
+    e.currentTarget.setAttribute("aria-pressed", mapModern);
+    svg.classList.toggle("nomodern", !mapModern);
+  };
+  let n = d.n.map(([h, b, cls]) => note(h, b, cls || "")).join("");
+  const see = [];
+  if (d.see && d.see.plot) see.push(`Plot: ${d.see.plot.map(k => `<button class="ref" data-go="plot:${PLOT.findIndex(p => p.key === k)}">${esc(PLOT.find(p => p.key === k).tab)}</button>`).join(", ")}`);
+  if (d.see && d.see.q) see.push(`${d.see.q.length > 1 ? "Quotes" : "Quote"} ${qrefs(d.see.q)}`);
+  if (see.length) n += note("See also", see.map(s => `<p>${s}</p>`).join(""));
+  if (d.src) n += note("Sources", `<p class="src">${d.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("<br>")}</p>`);
+  $("notes").innerHTML = n;
+}
+
 /* ---------- shell ---------- */
 function stripHTML() {
   if (view === "quotes" || view === "watch") {
@@ -988,6 +1464,10 @@ function stripHTML() {
     });
     return h + `</span>`;
   }
+  if (view === "map") {
+    return ["poem", "history"].map(g => `<span class="grp"><span class="part">${g === "poem" ? "Poem" : "History"}</span>` +
+      MAP.map((d, k) => d.grp === g ? `<button data-go="map:${k}" title="${esc(d.title)}" aria-label="Map: ${esc(d.title)}">${MAP.slice(0, k + 1).filter(x => x.grp === g).length}</button>` : "").join("") + `</span>`).join("");
+  }
   if (view === "sleep") return `<span class="grp">` + SLEEP.map((d, k) => `<button class="wide" data-go="sleep:${k}">${d.part}</button>`).join("") + `</span>`;
   return `<span class="grp">` + PLOT.map((d, k) => `<button class="wide" data-go="plot:${k}">${d.tab}</button>`).join("") + `</span>`;
 }
@@ -996,6 +1476,7 @@ function hashFor() {
   if (view === "quotes") return `#q${i + 1}`;
   if (view === "sleep") return `#sleep${i + 1}`;
   if (view === "watch") return `#watch${i + 1}`;
+  if (view === "map") return `#map-${MAP[i].key}`;
   return `#plot-${PLOT[i].key}`;
 }
 function render() {
@@ -1004,7 +1485,9 @@ function render() {
   if (view === "quotes") renderQuote(list[i], i);
   if (view === "plot") renderPlot(list[i]);
   if (view === "sleep") renderSleep(list[i], i);
+  document.querySelector("main").classList.toggle("mapmode", view === "map");
   if (view === "watch") renderWatch(list[i], i);
+  if (view === "map") renderMap(list[i], i);
   $("strip").innerHTML = stripHTML();
   document.querySelectorAll(".strip button").forEach((b, k) => b.setAttribute("aria-current", k === i));
   $("prev").disabled = i === 0;
@@ -1028,6 +1511,10 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { idx[view]++; render(); }
   if (e.key === "ArrowLeft") { idx[view]--; render(); }
 });
+document.addEventListener("keydown", e => {
+  const g = e.target.closest && e.target.closest(".mapsvg .go");
+  if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
 $("prev").onclick = () => { idx[view]--; render(); };
 $("next").onclick = () => { idx[view]++; render(); };
 
@@ -1047,6 +1534,7 @@ $("lightbox").addEventListener("close", () => { const z = $("left").querySelecto
   if ((m = h.match(/^#q(\d+)$/))) { view = "quotes"; idx.quotes = +m[1] - 1; }
   else if ((m = h.match(/^#sleep(\d+)$/))) { view = "sleep"; idx.sleep = +m[1] - 1; }
   else if ((m = h.match(/^#watch(\d+)$/))) { view = "watch"; idx.watch = +m[1] - 1; }
+  else if ((m = h.match(/^#map-([\w-]+)$/))) { view = "map"; const k = mapKey(m[1]); idx.map = k < 0 ? 0 : k; }
   else if ((m = h.match(/^#plot-([\w-]+)$/))) { view = "plot"; const k = PLOT.findIndex(d => d.key === m[1]); idx.plot = k < 0 ? 0 : k; }
   render();
 })();
