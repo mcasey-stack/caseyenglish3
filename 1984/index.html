@@ -890,5 +890,208 @@ $("lightbox").addEventListener("close", () => { const z = $("left").querySelecto
   render();
 })();
 </script>
+<style id="a11y-colors">:root{--a11y-bg:#0D120F;--a11y-panel-bg:#17211B;--a11y-fg:#E6EDE6;--a11y-accent:#4FCB8B}</style>
+<style id="a11y-place">:root{--a11y-bottom:100px}</style>
+<!-- shared:reading-settings · canonical copy in shawneehub/_shared/reading-settings.html. Edit there, then run _shared/sync.mjs. Colors: set --a11y-bg, --a11y-panel-bg, --a11y-fg, --a11y-accent (and --a11y-right, --a11y-bottom) in the site's own CSS. -->
+<style id="a11y-toggle-styles">
+.a11y-fab {
+  position: fixed; bottom: var(--a11y-bottom, 18px); right: var(--a11y-right, 18px);
+  z-index: 99999;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--a11y-bg, rgba(20, 17, 11, 0.94));
+  color: var(--a11y-fg, #E8DBB5);
+  border: 1px solid color-mix(in srgb, var(--a11y-accent, #D4A845) 65%, transparent);
+  cursor: pointer;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  padding: 0;
+}
+.a11y-fab:hover { transform: scale(1.08); border-color: var(--a11y-accent, #D4A845); }
+.a11y-fab svg { display: block; }
+
+.a11y-panel {
+  position: fixed; bottom: calc(var(--a11y-bottom, 18px) + 52px); right: var(--a11y-right, 18px);
+  z-index: 99999;
+  width: 240px;
+  background: var(--a11y-panel-bg, #1A1610);
+  color: var(--a11y-fg, #E8DBB5);
+  border: 1px solid color-mix(in srgb, var(--a11y-accent, #D4A845) 45%, transparent);
+  border-radius: 6px;
+  padding: 12px 14px 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  display: none;
+}
+.a11y-panel[data-open="true"] { display: block; }
+.a11y-panel h3 {
+  margin: 0 0 8px; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--a11y-accent, #D4A845); font-weight: 600;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.a11y-panel label {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 4px; cursor: pointer;
+  border-radius: 3px;
+  color: var(--a11y-fg, #E8DBB5);
+  font-weight: 400;
+}
+.a11y-panel label:hover { background: color-mix(in srgb, var(--a11y-accent, #D4A845) 7%, transparent); }
+.a11y-panel input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--a11y-accent, #D4A845);
+  cursor: pointer;
+  margin: 0;
+}
+.a11y-panel .a11y-foot {
+  border-top: 1px solid color-mix(in srgb, var(--a11y-fg, #E8DBB5) 14%, transparent);
+  margin-top: 8px; padding-top: 8px;
+  text-align: center;
+}
+.a11y-panel button.a11y-reset {
+  background: none; border: none;
+  color: color-mix(in srgb, var(--a11y-fg, #E8DBB5) 70%, transparent);
+  font: inherit; font-size: 11px;
+  letter-spacing: 0.05em;
+  cursor: pointer; text-decoration: underline;
+  padding: 2px 6px;
+}
+.a11y-panel button.a11y-reset:hover { color: var(--a11y-accent, #D4A845); }
+
+/* ─── Mode effects (apply to <html>) ─── */
+html.a11y-large-text { font-size: 18.5px; }
+html.a11y-large-text body { font-size: 1.12em; line-height: 1.65; }
+
+html.a11y-high-contrast { filter: contrast(1.3); }
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+/* System reduce-motion setting, no choice made in this panel: movement stops,
+   glows and flips (.m-gentle) keep going. Unticking Reduce motion adds
+   html.a11y-motion-ok and lets everything play. (2026-11-20) */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.a11y-motion-ok) :not(.m-gentle),
+  html:not(.a11y-motion-ok) :not(.m-gentle)::before,
+  html:not(.a11y-motion-ok) :not(.m-gentle)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .a11y-fab, .a11y-panel { display: none !important; }
+}
+@media (max-width: 480px) {
+  .a11y-fab { width: 40px; height: 40px; }
+  .a11y-panel { bottom: calc(var(--a11y-bottom, 18px) + 48px); width: calc(100vw - 28px); max-width: 240px; }
+}
+</style>
+
+<button class="a11y-fab" id="a11y-fab" aria-label="Accessibility settings" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-panel" type="button">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="4.4" r="1.7" fill="currentColor" stroke="none"/>
+    <path d="M3 8.5h18"/>
+    <path d="M9 8.5v3l-2 9"/>
+    <path d="M15 8.5v3l2 9"/>
+    <path d="M9 11.5h6"/>
+  </svg>
+</button>
+
+<div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Accessibility settings">
+  <h3>Accessibility</h3>
+  <label><input type="checkbox" id="a11y-opt-large"> Larger text</label>
+  <label><input type="checkbox" id="a11y-opt-contrast"> High contrast</label>
+  <label><input type="checkbox" id="a11y-opt-motion"> Reduce motion</label>
+  <div class="a11y-foot">
+    <button type="button" class="a11y-reset" id="a11y-reset">Reset</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'shawnee-a11y-prefs-v1';
+  var html = document.documentElement;
+  var fab = document.getElementById('a11y-fab');
+  var panel = document.getElementById('a11y-panel');
+  if (!fab || !panel) return;
+  // A page whose body carries a filter or transform pins "fixed" things to the body,
+  // not the screen. Hang the button on <html> there so it stays in the corner.
+  var bs = getComputedStyle(document.body);
+  if (bs.filter !== 'none' || bs.transform !== 'none') { html.appendChild(fab); html.appendChild(panel); }
+  var optLarge = document.getElementById('a11y-opt-large');
+  var optContrast = document.getElementById('a11y-opt-contrast');
+  var optMotion = document.getElementById('a11y-opt-motion');
+  var resetBtn = document.getElementById('a11y-reset');
+
+  function load(){
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+    catch(e) { return {}; }
+  }
+  function save(p){
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch(e){}
+  }
+  function apply(p){
+    html.classList.toggle('a11y-large-text', !!p.large);
+    html.classList.toggle('a11y-high-contrast', !!p.contrast);
+    html.classList.toggle('a11y-reduce-motion', p.motion === true);
+    html.classList.toggle('a11y-motion-ok', p.motion === false);
+    optLarge.checked = !!p.large;
+    optContrast.checked = !!p.contrast;
+    optMotion.checked = p.motion === true;
+    optMotion.indeterminate = (p.motion === undefined && osCalm);
+  }
+
+  var prefs = load();
+  // A system reduce-motion setting with no choice made here shows as a dash in the box:
+  // movement off, glows on. Ticking stills everything; unticking plays everything.
+  var osCalm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  apply(prefs);
+
+  function update(key, value){
+    var p = load();
+    p[key] = value;
+    save(p);
+    apply(p);
+  }
+  optLarge.addEventListener('change', function(){ update('large', optLarge.checked); });
+  optContrast.addEventListener('change', function(){ update('contrast', optContrast.checked); });
+  optMotion.addEventListener('change', function(){ update('motion', optMotion.checked); });
+  resetBtn.addEventListener('click', function(){ save({}); apply({}); });
+
+  function setOpen(open){
+    panel.setAttribute('data-open', open ? 'true' : 'false');
+    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  fab.addEventListener('click', function(e){
+    e.stopPropagation();
+    setOpen(panel.getAttribute('data-open') !== 'true');
+  });
+  document.addEventListener('click', function(e){
+    if (panel.getAttribute('data-open') === 'true' && !panel.contains(e.target) && !fab.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && panel.getAttribute('data-open') === 'true') {
+      setOpen(false);
+      fab.focus();
+    }
+  });
+})();
+</script>
+<!-- /shared:reading-settings -->
 </body>
 </html>
