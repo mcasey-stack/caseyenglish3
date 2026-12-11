@@ -716,6 +716,7 @@ h1.line-name em { font-style: italic; color: var(--line); font-weight: 500; }
 </style>
 <link rel="stylesheet" href="septa.css">
 <link rel="stylesheet" href="septa-deep.css">
+<style id="a11y-focus">:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}</style>
 </head>
 <body>
 
@@ -726,7 +727,7 @@ h1.line-name em { font-style: italic; color: var(--line); font-weight: 500; }
 
 <!-- ===== SUBWAY ===== -->
 <div class="sw-wrap" data-subway data-current="terminal">
-  <button type="button" class="sw-trigger" aria-haspopup="true" aria-expanded="false" aria-label="English III line">
+  <button type="button" class="sw-trigger" aria-haspopup="true" aria-expanded="false">
     <span class="sw-roundel" aria-hidden="true"></span>
     <span>EN III — the line</span>
     <span class="sw-caret" aria-hidden="true">▾</span>
