@@ -183,6 +183,7 @@ p { margin: 0; }
   .shake, .arc-rows li.me, .heli, .heli .lamp, .glint { animation: none; }
 }
 ::selection{background:#4FCB8B;color:#08140C}
+.sr-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 <style id="a11y-focus">:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}</style>
 </head>
@@ -222,13 +223,14 @@ p { margin: 0; }
         <span class="secs" id="timerNum">25</span>
       </div>
       <form class="guess" id="guessForm" autocomplete="off">
-        <input id="guess" name="guess" type="text" aria-label="Your answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your answer">
+        <input id="guess" name="guess" type="text" aria-label="Your answer" aria-describedby="promptText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your answer">
         <button class="btn" id="sendBtn" type="submit">Send</button>
       </form>
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <ul class="misses" id="misses"></ul>
     </div>
-    <div id="resultArea" hidden aria-live="polite">
+    <div id="roundSay" class="sr-say" aria-live="polite"></div>
+    <div id="resultArea" hidden>
       <div class="verdict"><span class="chip" id="resTier" data-t="e">Doubleplusgood</span><span class="gain" id="resGain">+10 points</span></div>
       <p class="yours" id="resAnswer">Winston</p>
       <button class="btn" id="nextBtn" type="button">Next prompt</button>
@@ -620,6 +622,7 @@ if (typeof module !== "undefined") module.exports = Engine;
     ans.classList.toggle("none", !r.d);
     placeWinston(points());
     $("nextBtn").textContent = state.results.length >= setIds.length ? "See the day" : "Next prompt";
+    $("roundSay").textContent = $("resTier").textContent + ". " + $("resGain").textContent + " Your answer: " + $("resAnswer").textContent + ".";
     $("nextBtn").focus();
   }
 
@@ -644,7 +647,7 @@ if (typeof module !== "undefined") module.exports = Engine;
     $("copyMsg").textContent = "";
     $("recap").innerHTML = state.results.map(function (r) {
       var p = DATA.prompts[r.id];
-      return '<li><span class="dot" data-t="' + r.t + '"></span><span class="q">' + esc(p.short) + '</span><span class="a">' + esc(r.d || "none") + "</span></li>";
+      return '<li><span class="dot" data-t="' + r.t + '" role="img" aria-label="' + esc(E.TIERS[r.t].name) + '" title="' + esc(E.TIERS[r.t].name) + '"></span><span class="q">' + esc(p.short) + '</span><span class="a">' + esc(r.d || "none") + "</span></li>";
     }).join("");
     var canPost = !practice;
     $("postForm").hidden = !canPost || !!state.posted;
