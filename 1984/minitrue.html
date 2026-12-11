@@ -184,6 +184,8 @@ p { margin: 0; }
 }
 ::selection{background:#4FCB8B;color:#08140C}
 .sr-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.xt { display: flex; gap: .5em; align-items: center; margin: .2em 0 .8em; cursor: pointer; }
+.xt input { width: 1.1em; height: 1.1em; }
 </style>
 <style id="a11y-focus">:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}</style>
 </head>
@@ -206,6 +208,7 @@ p { margin: 0; }
     <p class="kicker"><span>7 prompts</span><span>25 seconds each</span></p>
     <p class="lead" id="startLead">The answer everyone gives barely gets you off the <em>ground floor</em>.</p>
     <p class="rules">A right answer ends the round, so hold out for a rare one. A wrong answer costs 3 seconds. Missed answers go down the memory hole, so climb again.</p>
+    <label class="xt"><input type="checkbox" id="extraTime"> Extra time: twice as long on each prompt</label>
     <ol class="ladder" id="ladder"></ol>
     <div class="row">
       <button class="btn" id="startBtn" type="button">Start the climb</button>
@@ -329,7 +332,7 @@ if (typeof module !== "undefined") module.exports = Engine;
   var E = Engine;
   var DATA = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJlcG9jaCI6IjIwMjYtMTAtMjEiLCJncm91cHMiOnsiQSI6IkZyb20gdGhlIG5vdmVsIiwiQiI6Ik5ld3NwZWFrIiwiQyI6Ik9yd2VsbCIsIkQiOiJXaWRlciB3b3JsZCJ9LCJkYXlzIjpbWyJjaGFyYWN0ZXJzIiwibmV3c3BlYWsiLCJkeXN0b3BpYW4iLCJtaW5pc3RyaWVzIiwib3J3ZWxsLXdvcmtzIiwiZm9vZCIsInJhdHMiXSxbInBsYWNlcyIsIm9iamVjdHMiLCJjdXQtd29yZHMiLCJkZXZpY2VzIiwib3J3ZWxsLWNvdW50cmllcyIsInZpY3RvcnkiLCJhcnJlc3RlZCJdLFsiam9icyIsImNyaW1lLXRoaW5rIiwicm9vbSIsImxvbmRvbiIsImluc3BpcmF0aW9ucyIsInNob3J0YWdlcyIsInBvc3RlcnMiXSxbInN1cGVyc3RhdGVzIiwidGVsZXNjcmVlbiIsIndvcmRzLXRvZGF5IiwiYW5pbWFsLWZhcm0iLCJjcmltZXMiLCJidWlsZGluZ3MiLCJvcndlbGwtam9icyJdXSwicHJvbXB0cyI6eyJjaGFyYWN0ZXJzIjp7InEiOiJOYW1lIGEgY2hhcmFjdGVyIGluIDE5ODQuIiwic2hvcnQiOiIxOTg0IGNoYXJhY3RlciIsImciOiJBIn0sIm5ld3NwZWFrIjp7InEiOiJOYW1lIGEgTmV3c3BlYWsgd29yZC4iLCJzaG9ydCI6Ik5ld3NwZWFrIHdvcmQiLCJnIjoiQiJ9LCJkeXN0b3BpYW4iOnsicSI6Ik5hbWUgYSBkeXN0b3BpYW4gYm9vaywgbW92aWUsIG9yIHNob3cuIiwic2hvcnQiOiJEeXN0b3BpYSIsImciOiJEIn0sIm1pbmlzdHJpZXMiOnsicSI6Ik5hbWUgb25lIG9mIHRoZSBmb3VyIE1pbmlzdHJpZXMuIiwic2hvcnQiOiJNaW5pc3RyeSIsImciOiJBIn0sIm9yd2VsbC13b3JrcyI6eyJxIjoiTmFtZSBhIGJvb2sgb3IgZXNzYXkgYnkgR2VvcmdlIE9yd2VsbC4iLCJzaG9ydCI6Ik9yd2VsbCB3b3JrIiwiZyI6IkMifSwiZm9vZCI6eyJxIjoiTmFtZSBzb21ldGhpbmcgcGVvcGxlIGVhdCBvciBkcmluayBpbiAxOTg0LiIsInNob3J0IjoiRm9vZCBvciBkcmluayIsImciOiJBIn0sInJhdHMiOnsicSI6Ik5hbWUgYSBmYW1vdXMgcmF0IG9yIG1vdXNlIGZyb20gYSBib29rLCBtb3ZpZSwgb3Igc2hvdy4iLCJzaG9ydCI6IlJhdCBvciBtb3VzZSIsImciOiJEIn0sInBsYWNlcyI6eyJxIjoiTmFtZSBhIHBsYWNlIGluIDE5ODQuIiwic2hvcnQiOiIxOTg0IHBsYWNlIiwiZyI6IkEifSwib2JqZWN0cyI6eyJxIjoiTmFtZSBhbiBvYmplY3QgdGhhdCBtYXR0ZXJzIGluIDE5ODQuIiwic2hvcnQiOiJLZXkgb2JqZWN0IiwiZyI6IkEifSwiY3V0LXdvcmRzIjp7InEiOiJOYW1lIGEgd29yZCBOZXdzcGVhayBnZXRzIHJpZCBvZi4iLCJzaG9ydCI6IkN1dCBmcm9tIE5ld3NwZWFrIiwiZyI6IkIifSwiZGV2aWNlcyI6eyJxIjoiTmFtZSBhIGRldmljZSBvciBhcHAgdGhhdCBjb3VsZCB3YXRjaCBvciBsaXN0ZW4gdG8geW91LiIsInNob3J0IjoiV2F0Y2hlcyB5b3UiLCJnIjoiRCJ9LCJvcndlbGwtY291bnRyaWVzIjp7InEiOiJOYW1lIGEgY291bnRyeSBHZW9yZ2UgT3J3ZWxsIGxpdmVkIGluLiIsInNob3J0IjoiT3J3ZWxsIGNvdW50cnkiLCJnIjoiQyJ9LCJ2aWN0b3J5Ijp7InEiOiJOYW1lIHNvbWV0aGluZyBjYWxsZWQgXCJWaWN0b3J5XCIgaW4gMTk4NC4iLCJzaG9ydCI6IlwiVmljdG9yeVwiIHRoaW5nIiwiZyI6IkEifSwiYXJyZXN0ZWQiOnsicSI6Ik5hbWUgc29tZW9uZSBpbiAxOTg0IHdobyBnZXRzIGFycmVzdGVkIG9yIHZhcG9yaXplZC4iLCJzaG9ydCI6IkFycmVzdGVkIiwiZyI6IkEifSwiam9icyI6eyJxIjoiTmFtZSBhIGpvYiBzb21lb25lIGhhcyBpbiAxOTg0LiIsInNob3J0IjoiMTk4NCBqb2IiLCJnIjoiQSJ9LCJjcmltZS10aGluayI6eyJxIjoiTmFtZSBhIE5ld3NwZWFrIHdvcmQgd2l0aCBcImNyaW1lXCIgb3IgXCJ0aGlua1wiIGluIGl0LiIsInNob3J0IjoiQ3JpbWUgb3IgdGhpbmsiLCJnIjoiQiJ9LCJyb29tIjp7InEiOiJOYW1lIHNvbWV0aGluZyBpbiB0aGUgcm9vbSBhYm92ZSBNci4gQ2hhcnJpbmd0b24ncyBzaG9wLiIsInNob3J0IjoiUm9vbSBhYm92ZSBzaG9wIiwiZyI6IkEifSwibG9uZG9uIjp7InEiOiJOYW1lIGEgcmVhbCBwbGFjZSBpbiBMb25kb24uIiwic2hvcnQiOiJMb25kb24gcGxhY2UiLCJnIjoiRCJ9LCJpbnNwaXJhdGlvbnMiOnsicSI6Ik5hbWUgYSByZWFsIHBlcnNvbiBvciB0aGluZyB0aGF0IGluc3BpcmVkIDE5ODQuIiwic2hvcnQiOiJJbnNwaXJlZCAxOTg0IiwiZyI6IkMifSwic2hvcnRhZ2VzIjp7InEiOiJOYW1lIHNvbWV0aGluZyBwZW9wbGUgcnVuIHNob3J0IG9mIGluIDE5ODQuIiwic2hvcnQiOiJSdW5uaW5nIHNob3J0IiwiZyI6IkEifSwicG9zdGVycyI6eyJxIjoiTmFtZSBhIHNsb2dhbiBmcm9tIGEgV29ybGQgV2FyIEkgb3IgSUkgcG9zdGVyLiIsInNob3J0IjoiV2FyIHBvc3RlciIsImciOiJEIn0sInN1cGVyc3RhdGVzIjp7InEiOiJOYW1lIGEgc3VwZXJzdGF0ZSwgb3IgYSBwbGFjZSB0aGUgc3VwZXJzdGF0ZXMgZmlnaHQgb3Zlci4iLCJzaG9ydCI6IlN1cGVyc3RhdGUiLCJnIjoiQSJ9LCJ0ZWxlc2NyZWVuIjp7InEiOiJOYW1lIHNvbWV0aGluZyB0aGF0IHBsYXlzIG9uIGEgdGVsZXNjcmVlbi4iLCJzaG9ydCI6Ik9uIHRoZSB0ZWxlc2NyZWVuIiwiZyI6IkEifSwid29yZHMtdG9kYXkiOnsicSI6Ik5hbWUgYSB3b3JkIG9yIHBocmFzZSBmcm9tIE9yd2VsbCB0aGF0IHBlb3BsZSBzdGlsbCB1c2UuIiwic2hvcnQiOiJTdGlsbCBpbiB1c2UiLCJnIjoiRCJ9LCJhbmltYWwtZmFybSI6eyJxIjoiTmFtZSBhbiBhbmltYWwgaW4gQW5pbWFsIEZhcm0uIiwic2hvcnQiOiJBbmltYWwgRmFybSIsImciOiJDIn0sImNyaW1lcyI6eyJxIjoiTmFtZSBzb21ldGhpbmcgdGhhdCBjYW4gZ2V0IHlvdSBhcnJlc3RlZCBpbiBPY2VhbmlhLiIsInNob3J0IjoiR2V0cyB5b3UgYXJyZXN0ZWQiLCJnIjoiQSJ9LCJidWlsZGluZ3MiOnsicSI6Ik5hbWUgYSBidWlsZGluZyBvciB0b3dlciBvdmVyIDMwMCBtZXRlcnMgdGFsbC4iLCJzaG9ydCI6Ik92ZXIgMzAwIG0iLCJnIjoiRCJ9LCJvcndlbGwtam9icyI6eyJxIjoiTmFtZSBhIGpvYiBHZW9yZ2UgT3J3ZWxsIGhhZCBiZXNpZGVzIHdyaXRlci4iLCJzaG9ydCI6Ik9yd2VsbCBqb2IiLCJnIjoiQyJ9fX0="), function (c) { return c.charCodeAt(0); })));
   var API = "https://shawnee-minitrue.netlify.app"; // the game server holds the answers and the high scores
-  var ROUND_MS = 25000, PENALTY_MS = 3000, LOW_MS = 8000, GRACE_MS = 6000;
+  var ROUND_MS = 25000, roundMs = function () { return state && state.extra ? ROUND_MS * 2 : ROUND_MS; }, PENALTY_MS = 3000, LOW_MS = 8000, GRACE_MS = 6000;
   var $ = function (id) { return document.getElementById(id); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
@@ -513,7 +516,8 @@ if (typeof module !== "undefined") module.exports = Engine;
     var p = current();
     countPlay();
     state.phase = "play";
-    if (!state.deadline) state.deadline = Date.now() + ROUND_MS;
+    if (state.round === 0 && !state.results.length && $("extraTime")) state.extra = $("extraTime").checked;
+    if (!state.deadline) state.deadline = Date.now() + roundMs();
     save();
     show("playCard");
     $("metaLabel").textContent = dayText();
@@ -550,7 +554,7 @@ if (typeof module !== "undefined") module.exports = Engine;
     var secs = Math.ceil(left / 1000);
     if (secs !== shownSecs) {
       shownSecs = secs;
-      for (var k = 0; k < blocks.length; k++) blocks[k].className = k < secs ? "" : "off";
+      for (var k = 0, lit = Math.ceil(left / roundMs() * blocks.length); k < blocks.length; k++) blocks[k].className = k < lit ? "" : "off";
       $("timerNum").textContent = secs;
     }
     $("clock").classList.toggle("low", left <= LOW_MS);
