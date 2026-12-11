@@ -160,6 +160,7 @@
     nav .next { margin-left: auto; }
   }
 ::selection{background:#4FCB8B;color:#08140C}
+  header .back + .back { margin-left: 0; }
 </style>
 </head>
 <body>
@@ -172,6 +173,7 @@
   <span class="loc" id="loc"></span>
   <span class="who" id="who"></span>
   <a class="back" href="../">&#8617; English III</a>
+  <a class="back" href="https://shawneehub.netlify.app/flub/" onclick="this.href='https://shawneehub.netlify.app/flub/?from='+encodeURIComponent(location.href)" title="Report a mistake on this page" data-fl>Spot a mistake?</a>
 </header>
 <main>
   <section class="col left" id="left" aria-live="polite"></section>
