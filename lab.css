@@ -1,0 +1,75 @@
+/* Stop labs: commit first, then the reveal. Shared by the new stops (2026-12-12).
+   Colors come from the page: set --lab-accent, --lab-ink, --lab-muted, --lab-panel, --lab-rule. */
+.lab-room{margin:0 auto;padding:40px 0 8px}
+.lab-room .room-no{font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lab-accent);margin-bottom:6px}
+.lab-room h2{font-family:var(--lab-display,Georgia,serif);font-weight:500;font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0 0 12px;color:var(--lab-ink)}
+.lab-room h2 em{color:var(--lab-accent);font-style:italic}
+.lab-room p{margin:0 0 14px;line-height:1.6;color:var(--lab-ink)}
+.lab-room .muted{color:var(--lab-muted)}
+.lab-card{background:var(--lab-panel);border:1px solid var(--lab-rule);border-left:3px solid var(--lab-accent);border-radius:4px;padding:16px 18px;margin:14px 0}
+.lab-card h3{font-family:var(--lab-mono,monospace);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lab-accent);margin:0 0 8px;font-weight:600}
+.lab-q{font-weight:600;margin:0 0 10px;color:var(--lab-ink)}
+.lab-room textarea,.lab-room input[type=text]{width:100%;background:rgba(0,0,0,.28);color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:3px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.lab-room textarea{min-height:76px}
+.lab-room textarea[readonly],.lab-room input[readonly]{opacity:.8;border-style:dashed}
+.lab-room label.lab-lbl{display:block;font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lab-muted);margin:12px 0 5px}
+.lab-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:transparent;color:var(--lab-accent);border:1px solid var(--lab-accent);border-radius:3px;padding:9px 16px;font-family:var(--lab-mono,monospace);font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.lab-btn:hover{background:var(--lab-accent);color:var(--lab-on-accent,#111)}
+.lab-btn[disabled]{opacity:.45;cursor:default;background:transparent;color:var(--lab-muted);border-color:var(--lab-rule)}
+.lab-note{font-size:14px;color:var(--lab-muted);margin-top:6px;min-height:1.2em}
+.lab-reveal{margin-top:14px;padding:14px 16px;border:1px dashed var(--lab-accent);border-radius:4px;background:rgba(0,0,0,.18)}
+.lab-reveal[hidden]{display:none}
+.lab-reveal.lab-in{animation:labStamp .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes labStamp{0%{opacity:0;transform:scale(1.06) rotate(-.6deg)}100%{opacity:1;transform:none}}
+.lab-echo{border-left:3px solid var(--lab-muted);padding:6px 12px;margin:0 0 12px;color:var(--lab-muted);font-style:italic;white-space:pre-wrap}
+.lab-echo::before{content:"You said: ";font-style:normal;font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lab-opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.lab-opt{background:rgba(0,0,0,.22);color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:3px;padding:9px 14px;font:inherit;font-size:15px;cursor:pointer;text-align:left}
+.lab-opt:hover:not([disabled]){border-color:var(--lab-accent)}
+.lab-opt[disabled]{cursor:default}
+.lab-opt.is-picked{border-color:var(--lab-ink);border-width:2px}
+.lab-opt.is-right{border-color:#5FB36A;box-shadow:0 0 0 1px #5FB36A inset}
+.lab-opt.is-wrong{border-color:#D0584C;opacity:.85}
+.lab-opt.is-right::after{content:" ✓";color:#5FB36A;font-weight:700}
+.lab-opt.is-picked.is-wrong::after{content:" ✗";color:#D0584C;font-weight:700}
+.lab-score{font-family:var(--lab-mono,monospace);font-size:14px;color:var(--lab-accent);margin-top:10px}
+.lab-gated[hidden]{display:none}
+.lab-lock{font-family:var(--lab-mono,monospace);font-size:13px;color:var(--lab-muted);border:1px dashed var(--lab-rule);padding:12px 14px;border-radius:4px}
+.lab-vid{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--lab-rule);border-radius:4px;overflow:hidden;margin:10px 0}
+.lab-vid button{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.06),rgba(0,0,0,.6));border:0;color:var(--lab-ink);cursor:pointer;font:inherit;display:grid;place-items:center;text-align:center;padding:16px}
+.lab-vid button .play{display:block;width:62px;height:62px;border-radius:50%;border:2px solid var(--lab-accent);margin:0 auto 10px;position:relative}
+.lab-vid button .play::after{content:"";position:absolute;left:24px;top:18px;border-left:20px solid var(--lab-accent);border-top:13px solid transparent;border-bottom:13px solid transparent}
+.lab-vid button:hover .play{transform:scale(1.08)}
+.lab-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lab-vid-cap{font-size:14px;color:var(--lab-muted);margin:-4px 0 12px}
+.lab-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.lab-grid2{grid-template-columns:1fr}}
+.lab-kk{display:grid;gap:8px;margin:10px 0}
+.lab-kk-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(0,0,0,.2);border:1px solid var(--lab-rule);border-radius:4px;padding:10px 12px}
+.lab-kk-row .who{font-weight:700;color:var(--lab-ink)}
+.lab-kk-row .says{display:block;font-family:var(--lab-display,Georgia,serif);font-style:italic;color:var(--lab-ink);margin-top:2px}
+.lab-kk-row .tog{display:flex;gap:6px}
+.lab-kk-row .tog button{min-width:64px;background:transparent;border:1px solid var(--lab-rule);color:var(--lab-muted);border-radius:3px;padding:7px 8px;cursor:pointer;font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.lab-kk-row .tog button[aria-pressed=true]{border-color:var(--lab-accent);color:var(--lab-ink);background:rgba(255,255,255,.06)}
+.lab-kk-row.ok{border-color:#5FB36A}.lab-kk-row.bad{border-color:#D0584C}
+.lab-kk-row.ok .who::after{content:" ✓";color:#5FB36A}.lab-kk-row.bad .who::after{content:" ✗";color:#D0584C}
+.lab-term{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--lab-rule)}
+.lab-term .t{font-weight:600}
+.lab-term .tog{display:flex;gap:4px}
+.lab-term .tog button{background:transparent;border:1px solid var(--lab-rule);color:var(--lab-muted);border-radius:3px;padding:5px 8px;font-size:12px;cursor:pointer;font-family:var(--lab-mono,monospace)}
+.lab-term .tog button[aria-pressed=true]{border-color:var(--lab-accent);color:var(--lab-ink)}
+.lab-term .def{grid-column:1/-1;color:var(--lab-muted);font-size:15px}
+.lab-term .def[hidden]{display:none}
+.lab-term .def.lab-in{animation:labStamp .35s ease both}
+.lab-tally{font-family:var(--lab-mono,monospace);font-size:13px;color:var(--lab-accent);margin:10px 0}
+.lab-reset{background:none;border:0;color:var(--lab-muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;padding:0;margin-top:18px}
+.lab-quote{font-family:var(--lab-display,Georgia,serif);font-size:20px;line-height:1.45;font-style:italic;color:var(--lab-ink);border-left:3px solid var(--lab-accent);padding:4px 0 4px 16px;margin:12px 0}
+.lab-quote cite{display:block;font-style:normal;font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.08em;color:var(--lab-muted);margin-top:6px}
+.lab-steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.lab-steps li{counter-increment:s;position:relative;padding:6px 0 6px 34px;border-bottom:1px solid var(--lab-rule)}
+.lab-steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:7px;font-family:var(--lab-mono,monospace);font-size:12px;color:var(--lab-accent)}
+.lab-jump{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.lab-jump a{font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:999px;padding:6px 12px;text-decoration:none}
+.lab-jump a:hover{border-color:var(--lab-accent);color:var(--lab-accent)}
+.lab-jump a span{color:var(--lab-accent);margin-right:6px}
+.lab-src{display:block;font-style:normal;font-family:var(--lab-mono,monospace);font-size:12px;letter-spacing:.06em;color:var(--lab-muted);margin-top:6px}
