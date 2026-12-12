@@ -141,6 +141,7 @@
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click', function(){
       var scope = document.getElementById(b.getAttribute('data-copy'));
+      if (!scope) return;
       var out = [];
       scope.querySelectorAll('textarea, input[type=text]').forEach(function(f){
         var l = scope.querySelector('label[for="' + f.id + '"]');
@@ -148,14 +149,16 @@
       });
       var txt = out.join('\n\n');
       var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy my answers'; }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function(){}); else done();
+      var fail = function(){ b.textContent = 'Copy failed: select your answers and press Ctrl+C'; setTimeout(function(){ b.textContent = 'Copy my answers'; }, 3000); };
+      var legacy = function(){ var t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} t.remove(); ok ? done() : fail(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, legacy); else legacy();
     });
   });
 
   /* Clear this page's answers */
   document.querySelectorAll('[data-lab-reset]').forEach(function(b){
     b.addEventListener('click', function(){
-      if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Click again to clear every answer on this page'; return; }
+      if (b.dataset.armed !== '1') { var label = b.textContent; b.dataset.armed = '1'; b.textContent = 'Click again to clear every answer on this page'; setTimeout(function(){ b.dataset.armed = ''; b.textContent = label; }, 5000); return; }
       Object.keys(localStorage).forEach(function(k){ if (k.indexOf(KEY) === 0) localStorage.removeItem(k); });
       location.reload();
     });
