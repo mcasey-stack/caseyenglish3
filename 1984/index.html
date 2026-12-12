@@ -131,6 +131,8 @@
   }
   .btn:hover { background: var(--paper-ink); color: var(--paper-lite); }
   .reveal { font-size: 15.5px; line-height: 1.65; border-left: 3px solid var(--red); padding: 4px 0 4px 12px; margin-top: 10px; }
+  .reveal:not([hidden]) { animation: rv-in .45s ease-out both; }
+  @keyframes rv-in { from { opacity: 0; transform: translateX(-10px); border-left-color: transparent; } to { opacity: 1; transform: none; } }
   .fb { font-family: var(--sans); font-size: 15px; }
   .fb.ok { color: var(--ok); font-weight: 600; }
   .fb.no { color: var(--red); }
@@ -849,7 +851,16 @@ document.addEventListener("click", e => {
   if (t.dataset.go) { const [v, i] = t.dataset.go.split(":"); go(v, +i); }
   else if (t.dataset.view) { view = t.dataset.view; render(); }
   else if (t.dataset.step !== undefined) { circleStep = +t.dataset.step; render(); }
-  else if (t.dataset.reveal) { const r = $(t.dataset.reveal); r.hidden = !r.hidden; }
+  else if (t.dataset.reveal) {
+    const r = $(t.dataset.reveal), box = t.closest(".card") && t.closest(".card").querySelector("textarea");
+    if (r.hidden && box && !box.value.trim() && !t.dataset.nudged) {
+      t.dataset.nudged = "1"; t.textContent = "Show it anyway";
+      const n = document.createElement("span"); n.className = "fb no"; n.textContent = "Write yours first. Then compare.";
+      t.after(n); box.focus(); return;
+    }
+    r.hidden = !r.hidden;
+    const n = t.nextElementSibling; if (n && n.matches(".fb.no")) n.remove();
+  }
   else if (t.dataset.check !== undefined) checkNewspeak(+t.dataset.check);
   else if (t.dataset.copy) {
     const a = ACTS.find(x => x.key === t.dataset.copy), txt = answersText(a);
