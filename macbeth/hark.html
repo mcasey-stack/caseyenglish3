@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hark: Shakespeare's English</title>
+<meta name="description" content="Short drills in Shakespeare's English for the Macbeth unit: thou and you, old verb forms, lost words, word order, and asides.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Oswald:wght@400;600&family=Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #120d0c; --dark: #1d1614; --panel: #261d1a; --rule: #4a3a33;
+    --paper: #dccfb4; --paper-ink: #24190f; --paper-dim: #64563f; --paper-rule: #b3a07e;
+    --text: #ddd2bf; --muted: #958775; --red: #8f1d1d; --red-lit: #d4533f; --gold: #c19a4b;
+    --ok: #6fae5f; --ok-bg: #1d2a19; --no-bg: #2e1513;
+    --title: "Cinzel", "Trajan Pro", Georgia, serif;
+    --head: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --serif: "Libre Baskerville", Georgia, serif;
+    --sans: "Source Sans 3", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--black); color: var(--text); font-family: var(--sans); font-size: 17px;
+    display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
+  }
+  button { font: inherit; color: inherit; }
+  header {
+    display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap;
+    padding: 9px 22px; background: var(--black); border-bottom: 3px solid var(--red);
+  }
+  header h1 { margin: 0; display: flex; align-items: baseline; gap: 12px; font-weight: 400; }
+  header h1 .yr { font: 600 26px/1 var(--title); color: var(--red-lit); letter-spacing: .08em; text-transform: uppercase; }
+  header h1 .sub { font: 400 14px var(--head); letter-spacing: .28em; text-transform: uppercase; }
+  header .back { font: 400 13px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; border: 1px solid var(--rule); padding: 5px 10px; }
+  header .back:hover { color: var(--text); border-color: var(--red-lit); }
+  header .back.first { margin-left: auto; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--red-lit); outline-offset: 2px; }
+
+  /* home */
+  #home { flex: 1; overflow-y: auto; padding: 18px 22px 24px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .intro { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+  .units { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .unit {
+    display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 4px 16px;
+    background: var(--panel); border-left: 3px solid var(--red); padding: 11px 16px;
+  }
+  .unit .no { font: 600 20px var(--head); color: var(--red-lit); letter-spacing: .06em; }
+  .unit h2 { margin: 0; font: 600 18px var(--head); letter-spacing: .08em; text-transform: uppercase; }
+  .unit p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  .unit .go { display: flex; gap: 8px; }
+  .btn {
+    font: 400 14px var(--head); letter-spacing: .14em; text-transform: uppercase;
+    padding: 8px 14px; color: var(--text); background: var(--dark); border: 1px solid var(--rule); cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--red-lit); }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .btn.main { background: var(--red); border-color: var(--red); color: #fff; min-width: 150px; }
+  .btn.main:hover:not(:disabled) { background: #a52626; }
+  .btn.done::after { content: " \2713"; color: var(--ok); }
+
+  /* lesson */
+  #lesson { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .ltop { display: flex; align-items: center; gap: 14px; padding: 9px 22px; border-bottom: 1px solid var(--rule); }
+  .ltop .where { font: 400 13px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+  .bar { flex: 1; height: 10px; background: var(--dark); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--red-lit); transition: width .3s; }
+  .lbody { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 22px; }
+  .stage { max-width: 760px; margin: 0 auto; }
+  .stage:focus { outline: none; }
+  .q { font: 600 20px/1.3 var(--sans); margin: 0 0 10px; }
+  .ctx { margin: 0 0 6px; font-style: italic; color: var(--muted); font-size: 15.5px; }
+  .ex { font-family: var(--serif); font-size: 17px; margin: 0 0 14px; }
+
+  /* the play's text */
+  .quote {
+    background: var(--paper); color: var(--paper-ink); padding: 10px 18px 10px; margin: 0 0 12px;
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.18), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(90,50,30,.18), transparent 55%);
+  }
+  .quote.made { background: var(--panel); color: var(--text); background-image: none; border-left: 3px solid var(--rule); }
+  .speech + .speech { margin-top: 6px; }
+  .spk { display: flex; align-items: baseline; gap: 6px; font: 600 12px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  .made .spk { color: var(--gold); }
+  .spk .sd { font: italic 400 13px var(--serif); letter-spacing: 0; text-transform: none; color: var(--paper-dim); }
+  .made .spk .sd { color: var(--muted); }
+  .ln { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.55; }
+  .cite { margin-left: auto; font: 400 12px var(--sans); color: var(--paper-dim); letter-spacing: .04em; text-transform: none; }
+
+  /* choices */
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+    background: var(--dark); border: 1px solid var(--rule); padding: 10px 14px; cursor: pointer; font-size: 17px; line-height: 1.35;
+  }
+  .opt .k { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--rule); font: 400 12px var(--head); color: var(--muted); }
+  .opt:hover:not(:disabled) { border-color: var(--muted); }
+  .opt.sel { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+  .opt.right { border-color: var(--ok); background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--ok); }
+  .opt.wrong { border-color: var(--red-lit); background: var(--no-bg); }
+  .opt:disabled { cursor: default; }
+  .opt .t { font-family: var(--serif); font-size: 16px; }
+
+  /* word tiles */
+  .ans { min-height: 54px; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; padding: 6px 0 10px; border-bottom: 2px solid var(--rule); margin-bottom: 16px; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tile { font: 400 18px var(--serif); padding: 7px 12px; background: var(--dark); border: 1px solid var(--rule); border-bottom-width: 3px; cursor: pointer; }
+  .tile:hover:not(:disabled) { border-color: var(--muted); }
+  .tile.used { visibility: hidden; }
+  .ans.right .tile { border-color: var(--ok); }
+  .ans.wrong .tile { border-color: var(--red-lit); }
+
+  /* match pairs */
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .match .col { display: grid; gap: 8px; align-content: start; }
+  .mt { min-height: 48px; display: flex; align-items: center; padding: 8px 12px; background: var(--dark); border: 1px solid var(--rule); cursor: pointer; text-align: left; font-size: 16.5px; line-height: 1.3; }
+  .mt.left { font-family: var(--serif); }
+  .mt.sel { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+  .mt.paired { border-color: var(--ok); color: var(--ok); opacity: .55; cursor: default; }
+  .mt.miss { border-color: var(--red-lit); background: var(--no-bg); }
+
+  /* rule cards */
+  .card h3 { font: 600 15px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+  .pairs { display: grid; grid-template-columns: max-content 1fr; gap: 3px 22px; margin: 0 0 12px; padding: 10px 16px; background: var(--paper); color: var(--paper-ink); }
+  .pairs .a { font-family: var(--serif); }
+  .pairs .b { color: var(--paper-dim); }
+  .rules { margin: 0; padding-left: 20px; display: grid; gap: 5px; font-size: 16.5px; line-height: 1.45; }
+  .rules b { color: #efe5cf; }
+
+  /* feedback bar */
+  .lfoot { border-top: 1px solid var(--rule); padding: 12px 22px; background: var(--black); }
+  .lfoot.right { background: var(--ok-bg); border-top-color: var(--ok); }
+  .lfoot.wrong { background: var(--no-bg); border-top-color: var(--red-lit); }
+  .lfoot .in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 18px; }
+  .fb { flex: 1; min-height: 44px; font-size: 16px; line-height: 1.4; }
+  .fb .head { font: 600 16px var(--head); letter-spacing: .12em; text-transform: uppercase; display: block; }
+  .right .fb .head { color: var(--ok); }
+  .wrong .fb .head { color: var(--red-lit); }
+  .fb .ansline { font-family: var(--serif); font-size: 15px; }
+
+  /* finish */
+  .fin { text-align: center; padding-top: 40px; }
+  .fin h2 { font: 600 30px var(--title); color: var(--red-lit); letter-spacing: .06em; margin: 0 0 8px; }
+  .fin p { color: var(--muted); margin: 0 0 22px; }
+  .fin .go { display: flex; gap: 10px; justify-content: center; }
+
+  /* rules pop-up */
+  dialog.rulesbox { max-width: 720px; width: calc(100vw - 32px); max-height: calc(100dvh - 32px); padding: 0; background: var(--panel); color: var(--text); border: 1px solid var(--rule); }
+  dialog.rulesbox::backdrop { background: rgba(10,7,6,.85); }
+  .rulesbox .rb-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--rule); font: 400 14px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); position: sticky; top: 0; background: var(--panel); }
+  .rulesbox .rb-body { padding: 14px 18px 18px; display: grid; gap: 16px; }
+
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    header { padding: 8px 14px; }
+    header h1 .yr { font-size: 22px; }
+    header .back.first { margin-left: 0; }
+    #home { padding: 14px; }
+    .unit { grid-template-columns: 36px 1fr; padding: 10px 12px; }
+    .unit .go { grid-column: 1 / -1; }
+    .unit .go .btn { flex: 1; }
+    .ltop, .lbody, .lfoot { padding-left: 14px; padding-right: 14px; }
+    .ltop .where { display: none; }
+    .q { font-size: 18px; }
+    .lfoot .in { flex-direction: column; align-items: stretch; gap: 8px; }
+    .btn.main { width: 100%; }
+    .match { gap: 8px; }
+    .pairs { gap: 2px 14px; padding: 8px 12px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="yr">Hark</span><span class="sub">Shakespeare's English</span></h1>
+  <a class="back first" href="./">&#8617; Macbeth</a>
+  <a class="back" href="../">&#8617; English III</a>
+  <a class="back" href="https://shawneehub.netlify.app/flub/" onclick="this.href='https://shawneehub.netlify.app/flub/?from='+encodeURIComponent(location.href)" title="Report a mistake on this page">Spot a mistake?</a>
+</header>
+<main>
+  <section id="home">
+    <div class="wrap">
+      <p class="intro">Learn to read Shakespeare's English before you read Macbeth. Each unit has a drill, then real lines from Act 1. Go in order, or jump to what you need.</p>
+      <ol class="units" id="units"></ol>
+    </div>
+  </section>
+  <section id="lesson" hidden>
+    <div class="ltop">
+      <button class="btn" id="quit" type="button">&#10005; Units</button>
+      <span class="where" id="where"></span>
+      <div class="bar" role="progressbar" aria-label="Lesson progress" id="bar"><span></span></div>
+      <button class="btn" id="showRules" type="button">Rules</button>
+    </div>
+    <div class="lbody" id="lbody"><div class="stage" id="stage" tabindex="-1" aria-live="polite"></div></div>
+    <div class="lfoot" id="lfoot">
+      <div class="in">
+        <div class="fb" id="fb" aria-live="polite"></div>
+        <button class="btn main" id="act" type="button" disabled>Check</button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog class="rulesbox" id="rulesbox" aria-label="Rules for this unit">
+  <div class="rb-top"><span id="rbTitle">Rules</span><button class="btn" type="button" id="rbClose">&#10005; Close</button></div>
+  <div class="rb-body" id="rbBody"></div>
+</dialog>
+
+<script>
+/* Every Act 1 line is the Folger text (Mowat and Werstine), cited act.scene.line.
+   Where a Folger line runs on past a dash, the quote stops before the dash. */
+const UNITS = [
+{
+  id: "thou",
+  title: "Thou and you",
+  blurb: "Thou, thee, thy, thine: which one, and when.",
+  cards: [{
+    title: "Thou and you",
+    pairs: [
+      ["Thou art brave.", "You are brave."],
+      ["I fear thee.", "I fear you."],
+      ["thy sword", "your sword"],
+      ["thine eyes", "your eyes"],
+      ["The crown is thine.", "The crown is yours."]
+    ],
+    rules: [
+      "<b>thou</b> works like <i>he</i>: it does the action. <b>thee</b> works like <i>him</i>: it gets the action.",
+      "<b>thy</b> means your. Before a vowel sound it often becomes <b>thine</b>: thine eyes, thine ear. On its own, <b>thine</b> means yours.",
+      "<b>you</b> is polite: for a king, a stranger, anyone you respect. It is also the word for more than one person. <b>thou</b> is for someone close or below you: family, friends, servants, children, and people you insult. A switch from one to the other is a clue that the speaker's feeling has changed."
+    ]
+  }],
+  drill: [
+    { t: "pick", q: "Fill the blank.", ex: "___ art my friend.", opts: ["Thou", "Thee", "Thy"], a: 0,
+      why: "Swap in he: \"He is my friend.\" He matches thou." },
+    { t: "pick", q: "Fill the blank.", ex: "I will follow ___.", opts: ["thee", "thou", "thy"], a: 0,
+      why: "Swap in him: \"I will follow him.\" Him matches thee." },
+    { t: "pick", q: "Fill the blank.", ex: "Give me ___ hand.", opts: ["thy", "thee", "thou"], a: 0,
+      why: "Thy means your: give me your hand." },
+    { t: "pick", q: "Fill the blank.", ex: "I see the truth in ___ eyes.", opts: ["thine", "thee", "thou"], a: 0,
+      why: "Before a vowel sound, thy often becomes thine: thine eyes." },
+    { t: "match", q: "Tap the matching pairs.", pairs: [
+      ["Thou art brave.", "You are brave."], ["I fear thee.", "I fear you."],
+      ["thy sword", "your sword"], ["The crown is thine.", "The crown is yours."] ] },
+    { t: "tiles", q: "Say it in Shakespeare's English.", ex: "I will tell you a secret.",
+      ans: ["I", "will", "tell", "thee", "a", "secret"], extra: ["thou", "thy"],
+      why: "You gets the telling, so it becomes thee." },
+    { t: "pick", q: "A servant speaks to the king. Which word does he use for the king?", opts: ["you", "thou"], a: 0,
+      why: "You is polite. A servant shows the king respect." },
+    { t: "pick", q: "Two friends always call each other you. In the middle of a fight, one says thou. What does the switch tell you?",
+      opts: ["The feeling between them just changed", "He is now talking to two people", "Nothing: the words mean the same"], a: 0,
+      why: "A switch is a signal. In a fight it usually means anger or scorn." }
+  ],
+  act1: [
+    { t: "pick", ctx: "The witches greet Macbeth on the heath.",
+      quote: [{ spk: "First Witch", l: ["All hail, Macbeth! Hail to thee, Thane of Glamis!"], cite: "1.3.51" }],
+      q: "Why thee, not thou?", opts: ["Macbeth gets the greeting: hail to him", "Witches never say thou", "Thee means more than one person"], a: 0,
+      why: "Swap in him: \"Hail to him.\" Him matches thee." },
+    { t: "pick", ctx: "Lady Macbeth is alone. She has just read her husband's letter about the witches.",
+      quote: [{ spk: "Lady Macbeth", l: ["Glamis thou art, and Cawdor, and shalt be", "What thou art promised. Yet do I fear thy nature;"], cite: "1.5.15–16" }],
+      q: "She is alone. Who is thou?", opts: ["Macbeth, who isn't there", "The audience", "The witches"], a: 0,
+      why: "She talks to her husband as if he were in the room." },
+    { t: "pick", ctx: "Still alone, she wants her husband home.",
+      quote: [{ spk: "Lady Macbeth", l: ["That I may pour my spirits in thine ear"], cite: "1.5.29" }],
+      q: "Why thine ear, not thy ear?", opts: ["Ear starts with a vowel sound", "Thine means more than one ear", "Thine is more polite"], a: 0,
+      why: "Before a vowel sound, thy often becomes thine." },
+    { t: "pick", ctx: "King Duncan thanks Macbeth for winning the battle. Macbeth answers.",
+      quote: [
+        { spk: "Duncan", l: ["Thou art so far before", "That swiftest wing of recompense is slow", "To overtake thee."], cite: "1.4.19–21" },
+        { spk: "Macbeth", l: ["Your Highness’ part", "Is to receive our duties"], cite: "1.4.26–27" }],
+      q: "The king says thou. Macbeth says your. What does that show?", opts: ["The king ranks above Macbeth", "They are enemies", "Macbeth is talking to a crowd"], a: 0,
+      why: "A king can say thou to a subject. A subject says you to his king." },
+    { t: "pick", ctx: "Macbeth wants to back out of the murder. Lady Macbeth answers.",
+      quote: [
+        { spk: "Lady Macbeth", l: ["Was the hope drunk", "Wherein you dressed yourself?"], cite: "1.7.39–40" },
+        { spk: "Lady Macbeth", l: ["Art thou afeard", "To be the same in thine own act and valor", "As thou art in desire?"], cite: "1.7.43–45" }],
+      q: "She switches from you to thou. What does that suggest?",
+      opts: ["Her attack turns more personal", "She turns to talk to someone else", "She is talking to a group"], a: 0,
+      why: "Same man, new pronoun: her attack turns personal." }
+  ]
+},
+{
+  id: "verbs",
+  title: "Verbs that tell you who",
+  blurb: "art, hast, doth: the ending tells you who is acting.",
+  cards: [{
+    title: "Verb forms",
+    pairs: [
+      ["thou art", "you are"], ["thou hast", "you have"], ["thou dost", "you do"],
+      ["thou wouldst", "you would"], ["thou shalt", "you will"],
+      ["he hath", "he has"], ["she doth", "she does"], ["it seemeth", "it seems"]
+    ],
+    rules: [
+      "After <b>thou</b>, most verbs end in <b>-st</b> or <b>-est</b>: thou goest, thou canst, thou wouldst. A few have their own forms: thou art, thou shalt.",
+      "After <b>he</b>, <b>she</b>, or <b>it</b>, verbs can end in <b>-th</b> or <b>-eth</b>: he hath, she doth. Shakespeare also uses the -s ending we use today.",
+      "The ending tells you who is acting, even when the person is left out: \"Art not afraid?\" can only mean thou.",
+      "Shakespeare often adds <b>do</b> with no extra meaning: \"things that do sound\" just means \"things that sound.\""
+    ]
+  }],
+  drill: [
+    { t: "pick", q: "Look at these: goest, canst, wouldst, dost, hast. Which word goes with all of them?", opts: ["thou", "he", "they"], a: 0,
+      why: "The -st ending means thou is acting." },
+    { t: "pick", q: "Fill the blank.", ex: "Thou ___ a brave soldier.", opts: ["art", "are", "is"], a: 0,
+      why: "Thou art means you are." },
+    { t: "pick", q: "Fill the blank.", ex: "She ___ a dagger.", opts: ["hath", "hast", "have"], a: 0,
+      why: "-th goes with he, she, or it. She hath means she has." },
+    { t: "pick", q: "Fill the blank.", ex: "Thou ___ a dagger.", opts: ["hast", "hath", "has"], a: 0,
+      why: "-st goes with thou. Thou hast means you have." },
+    { t: "pick", q: "Fill the blank.", ex: "What ___ thou want?", opts: ["dost", "doth", "does"], a: 0,
+      why: "Dost goes with thou: what do you want?" },
+    { t: "match", q: "Tap the matching pairs.", pairs: [
+      ["hath", "has"], ["doth", "does"], ["thou art", "you are"], ["thou shalt", "you will"] ] },
+    { t: "pick", q: "Which is correct?", opts: ["Thou hast the crown.", "Thou hath the crown.", "He hast the crown."], a: 0,
+      why: "Hast goes with thou. Hath goes with he." },
+    { t: "tiles", q: "Say it in Shakespeare's English.", ex: "You have a sword.",
+      ans: ["Thou", "hast", "a", "sword"], extra: ["hath", "thee"],
+      why: "You is doing the having, so thou. Thou takes hast." },
+    { t: "pick", q: "Which word is missing?", ex: "Art not afraid?", opts: ["thou", "he", "I"], a: 0,
+      why: "Art only goes with thou, so the missing word is thou: are you not afraid?" }
+  ],
+  act1: [
+    { t: "pick", ctx: "The witches greet Macbeth on the heath.",
+      quote: [{ spk: "Third Witch", l: ["All hail, Macbeth, that shalt be king hereafter!"], cite: "1.3.53" }],
+      q: "What does \"shalt be king hereafter\" mean?", opts: ["will be king later", "was king before", "should not be king"], a: 0,
+      why: "The witch is talking to Macbeth, so shalt is the thou form: you will. Hereafter means in the future." },
+    { t: "pick", ctx: "Right after the witches speak, Banquo turns to Macbeth.",
+      quote: [{ spk: "Banquo", l: ["Good sir, why do you start and seem to fear", "Things that do sound so fair?"], cite: "1.3.54–55" }],
+      q: "What does \"things that do sound so fair\" mean?", opts: ["things that sound so good", "things that make a loud noise", "things that sounded good once"], a: 0,
+      why: "The do adds nothing. Do sound just means sound." },
+    { t: "pick", ctx: "Lady Macbeth, alone, sizes up her husband.",
+      quote: [{ spk: "Lady Macbeth", l: ["Thou wouldst be great,", "Art not without ambition"], cite: "1.5.18–19" }],
+      q: "What does \"Art not without ambition\" mean?", opts: ["You do have ambition", "Art has no ambition", "I have no ambition"], a: 0,
+      why: "Art goes only with thou, so thou is the missing word: you are not without ambition." },
+    { t: "pick", ctx: "Ross brings Macbeth the king's thanks.",
+      quote: [{ spk: "Ross", l: ["The King hath happily received, Macbeth,", "The news of thy success"], cite: "1.3.93–94" }],
+      q: "What does \"hath ... received\" mean?", opts: ["has received", "will receive", "had better receive"], a: 0,
+      why: "Hath means has." },
+    { t: "pick", ctx: "Macbeth agrees to the murder. These are the last words of Act 1.",
+      quote: [{ spk: "Macbeth", l: ["False face must hide what the false heart doth know."], cite: "1.7.95–96" }],
+      q: "What does \"doth know\" mean?", opts: ["knows", "doesn't know", "will know"], a: 0,
+      why: "Doth means does. Does know just means knows." }
+  ]
+},
+{
+  id: "words",
+  title: "Lost words, false friends",
+  blurb: "Words we dropped, and words that changed meaning.",
+  cards: [{
+    title: "Lost words",
+    pairs: [
+      ["ere", "before"], ["hie", "hurry"], ["anon", "soon, right away"], ["wherefore", "why"],
+      ["hither", "here, to this place"], ["hence", "from here, away"], ["whence", "from where"],
+      ["prithee", "please"], ["afeard", "afraid"]
+    ],
+    rules: ["These words dropped out of everyday English. Learn them once and they stop being a problem."]
+  }, {
+    title: "False friends",
+    pairs: [
+      ["still", "always"], ["start", "flinch, jump"], ["owe", "own, have"], ["intelligence", "news"],
+      ["minion", "favorite, darling"], ["fantastical", "imaginary"], ["present", "immediate, right now"]
+    ],
+    rules: ["These words are still around, but in Shakespeare they often carry a meaning you won't expect. When a word you know makes no sense, try the older meaning."]
+  }],
+  drill: [
+    { t: "match", q: "Tap the matching pairs.", pairs: [
+      ["ere", "before"], ["hie", "hurry"], ["anon", "right away"], ["wherefore", "why"] ] },
+    { t: "match", q: "Tap the matching pairs.", pairs: [
+      ["hither", "to here"], ["hence", "away from here"], ["whence", "from where"], ["prithee", "please"] ] },
+    { t: "pick", q: "What does it mean?", ex: "I'll be home ere midnight.", opts: ["before midnight", "after midnight", "at midnight"], a: 0,
+      why: "Ere means before." },
+    { t: "pick", q: "What does it mean?", ex: "Wherefore art thou sad?", opts: ["Why are you sad?", "Where are you sad?", "When are you sad?"], a: 0,
+      why: "Wherefore means why, not where. When Juliet asks \"wherefore art thou Romeo?\" she asks why he has to be Romeo, a Montague." },
+    { t: "pick", q: "False friend. What does start mean here?", ex: "The horse did start at the thunder.", opts: ["jumped, flinched", "began", "ran off"], a: 0,
+      why: "Here start means jump or flinch." },
+    { t: "pick", q: "False friend. What does still mean here?", ex: "I have still loved you, ever since we met.", opts: ["always", "quietly", "no longer"], a: 0,
+      why: "Still often meant always: I have always loved you." },
+    { t: "pick", q: "False friend. What does it mean?", ex: "I owe a fine horse. He is mine, and I paid for him in full.", opts: ["I own a fine horse.", "I must pay for a horse.", "I want a horse."], a: 0,
+      why: "Here owe means own: he is mine." },
+    { t: "tiles", q: "Say it in Shakespeare's English.", ex: "Hurry yourself here!",
+      ans: ["Hie", "thee", "hither"], extra: ["hence", "thou"],
+      why: "Hie is hurry, thee is yourself, hither is here." },
+    { t: "pick", q: "What does it mean?", ex: "Prithee, stay.", opts: ["Please stay.", "Pray for me.", "I pity you."], a: 0,
+      why: "Prithee is short for \"I pray thee\": please." }
+  ],
+  act1: [
+    { t: "pick", ctx: "The witches plan their next meeting.",
+      quote: [{ spk: "Third Witch", l: ["That will be ere the set of sun."], cite: "1.1.5" }],
+      q: "When will they meet?", opts: ["before sunset", "after sunset", "at sunrise"], a: 0,
+      why: "Ere means before." },
+    { t: "pick", ctx: "The witches' animal spirits are calling them. Paddock is a toad.",
+      quote: [{ spk: "Second Witch", l: ["Paddock calls."], cite: "1.1.10" }, { spk: "Third Witch", l: ["Anon."], cite: "1.1.11" }],
+      q: "What does Anon mean here?", opts: ["Right away!", "No.", "Who is there?"], a: 0,
+      why: "Anon means right away." },
+    { t: "pick", ctx: "A wounded captain tells the king how Macbeth fought.",
+      quote: [{ spk: "Captain", l: ["Like Valor’s minion, carved out his passage"], cite: "1.2.21" }],
+      q: "What is a minion here?", opts: ["a favorite, a darling", "a servant", "a tiny helper"], a: 0,
+      why: "Valor is courage. Macbeth fights like courage's own darling." },
+    { t: "pick", ctx: "Duncan learns the Thane of Cawdor betrayed him.",
+      quote: [{ spk: "Duncan", l: ["Go, pronounce his present death"], cite: "1.2.74–75" }],
+      q: "What does Duncan order?", opts: ["Cawdor's death, right now", "A gift for Cawdor", "News that Cawdor already died"], a: 0,
+      why: "Present meant immediate." },
+    { t: "pick", ctx: "Right after the witches speak, Banquo turns to Macbeth.",
+      quote: [{ spk: "Banquo", l: ["Good sir, why do you start and seem to fear"], cite: "1.3.54" }],
+      q: "What does Macbeth do?", opts: ["He flinches", "He begins to speak", "He runs away"], a: 0,
+      why: "Here start means flinch. Good news makes Macbeth jump." },
+    { t: "pick", ctx: "Macbeth demands answers from the witches.",
+      quote: [{ spk: "Macbeth", l: ["Say from whence", "You owe this strange intelligence"], cite: "1.3.78–79" }],
+      q: "What does he want to know?", opts: ["Where they got this strange news", "How much money they owe", "Why they are so smart"], a: 0,
+      why: "Whence is from where. Owe meant have. Intelligence meant news." },
+    { t: "pick", ctx: "Lady Macbeth, alone, wants her husband home.",
+      quote: [{ spk: "Lady Macbeth", l: ["Hie thee hither,"], cite: "1.5.28" }],
+      q: "What does she want?", opts: ["Hurry here", "Hide over there", "Stay away"], a: 0,
+      why: "Hie is hurry. Hither is here." },
+    { t: "pick", ctx: "Lady Macbeth mocks her husband for backing out.",
+      quote: [{ spk: "Lady Macbeth", l: ["Art thou afeard"], cite: "1.7.43" }],
+      q: "What is she asking?", opts: ["Are you afraid?", "Are you angry?", "Are you tired?"], a: 0,
+      why: "Afeard means afraid." }
+  ]
+},
+{
+  id: "order",
+  title: "Word order, cut words",
+  blurb: "Find the verb, find who's acting, rebuild the sentence.",
+  cards: [{
+    title: "Word order",
+    pairs: [
+      ["Glamis thou art.", "You are Glamis."], ["I know not.", "I don't know."],
+      ["Know you not?", "Don't you know?"], ["Fear not.", "Don't be afraid."]
+    ],
+    rules: [
+      "Shakespeare often moves words around, to fit the beat of the line or to put a word up front. Find the verb, find who is doing it, then put the sentence back in today's order.",
+      "He often builds questions and \"not\" sentences without <b>do</b>: \"Know you not?\" means \"Don't you know?\""
+    ]
+  }, {
+    title: "Cut words",
+    pairs: [
+      ["’tis", "it is"], ["’twas", "it was"], ["’twere", "it were, it would be"], ["o’er", "over"], ["ne’er", "never"],
+      ["e’er", "ever"], ["th’", "the"], ["o’ th’", "of the"], ["i’ th’", "in the"], ["under ’t", "under it"]
+    ],
+    rules: ["In short words like ’tis and o’er, an apostrophe marks letters cut out, often to keep the beat. Put them back and read on."]
+  }],
+  drill: [
+    { t: "pick", q: "Today's order?", ex: "Weary I am.", opts: ["I am weary.", "Am I weary?", "Weary is me."], a: 0,
+      why: "Find the verb (am) and who is doing it (I): I am weary." },
+    { t: "pick", q: "What does it mean?", ex: "I know not his name.", opts: ["I don't know his name.", "I know his name.", "I know he has no name."], a: 0,
+      why: "No do: know not means don't know." },
+    { t: "pick", q: "What does it mean?", ex: "Saw you the king?", opts: ["Did you see the king?", "You saw the king.", "Did the king see you?"], a: 0,
+      why: "A question with no do: saw you means did you see." },
+    { t: "match", q: "Tap the matching pairs.", pairs: [
+      ["’tis", "it is"], ["o’er", "over"], ["ne’er", "never"], ["th’", "the"] ] },
+    { t: "tiles", q: "Put it in today's order.", ex: "Him have I seen.",
+      ans: ["I", "have", "seen", "him"], extra: ["he", "has"],
+      why: "Who is doing it? I. The verb? have seen. Who gets it? him." },
+    { t: "pick", q: "What does it mean?", ex: "’Twas a cold night.", opts: ["It was a cold night.", "Two cold nights.", "It is a cold night."], a: 0,
+      why: "’Twas is it was, with the i cut out." },
+    { t: "pick", q: "What does it mean?", ex: "Fear not.", opts: ["Don't be afraid.", "I am not afraid.", "Scare someone."], a: 0,
+      why: "No do: fear not means don't fear." },
+    { t: "pick", q: "What does it mean?", ex: "the middle o’ th’ night", opts: ["the middle of the night", "the middle or the night", "the middle at night"], a: 0,
+      why: "O’ th’ is of the." }
+  ],
+  act1: [
+    { t: "pick", ctx: "Lady Macbeth, alone, speaks to her absent husband.",
+      quote: [{ spk: "Lady Macbeth", l: ["Glamis thou art"], cite: "1.5.15" }],
+      q: "Today's order?", opts: ["You are Glamis.", "Are you Glamis?", "Glamis is your art."], a: 0,
+      why: "Verb: art. Who: thou. Thou art Glamis: you are the Thane of Glamis." },
+    { t: "pick", ctx: "Banquo sees the witches for the first time.",
+      quote: [{ spk: "Banquo", l: ["Live you? Or are you aught", "That man may question?"], cite: "1.3.43–44" }],
+      q: "What is he asking?", opts: ["Are you alive? Are you anything a person can talk to?", "Do you live around here?", "Will you leave us alone?"], a: 0,
+      why: "Live you means do you live. Aught means anything." },
+    { t: "pick", ctx: "A wounded captain tells how Macbeth reached the rebel leader.",
+      quote: [{ spk: "Captain", l: ["Which ne’er shook hands, nor bade farewell to him,", "Till he unseamed him from the nave to th’ chops,"], cite: "1.2.23–24" }],
+      q: "What did Macbeth do to the rebel?", opts: ["Split him open from the belly to the jaw", "Shook his hand and said goodbye", "Sewed up his wounds"], a: 0,
+      why: "Ne’er is never: no handshake, no goodbye. Nave is navel, th’ is the, chops are jaws." },
+    { t: "pick", ctx: "Macbeth, alone, thinks about killing the king.",
+      quote: [{ spk: "Macbeth", l: ["If it were done when ’tis done, then ’twere well", "It were done quickly."], cite: "1.7.1–2" }],
+      q: "What does \"’twere well\" mean?", opts: ["it would be good", "it was healthy", "it was a well"], a: 0,
+      why: "’Twere is it were: it would be. If killing the king ended everything, it would be best to do it fast." },
+    { t: "pick", ctx: "Macbeth hides what he wants.",
+      quote: [{ spk: "Macbeth", sd: "aside", l: ["Stars, hide your fires;", "Let not light see my black and deep desires."], cite: "1.4.57–58" }],
+      q: "What does \"Let not light see\" mean?", opts: ["Don't let light see", "Light can't see", "Let the light in"], a: 0,
+      why: "No do again: let not means don't let." },
+    { t: "pick", ctx: "Lady Macbeth coaches her husband before the king arrives.",
+      quote: [{ spk: "Lady Macbeth", l: ["Look like th’ innocent flower,", "But be the serpent under ’t."], cite: "1.5.76–78" }],
+      q: "What is her advice?", opts: ["Look innocent, but be deadly underneath", "Hide in the garden", "Bring the king flowers"], a: 0,
+      why: "Th’ is the. Under ’t is under it." },
+    { t: "pick", ctx: "Macbeth has left the king's dinner.",
+      quote: [{ spk: "Macbeth", l: ["Hath he asked for me?"], cite: "1.7.32" }, { spk: "Lady Macbeth", l: ["Know you not he has?"], cite: "1.7.33" }],
+      q: "What does she say?", opts: ["Don't you know he has?", "You don't know him.", "Does he know you?"], a: 0,
+      why: "A question with no do: know you not means don't you know." }
+  ]
+},
+{
+  id: "asides",
+  title: "Asides are knights",
+  blurb: "In an aside, the speaker says what he really thinks.",
+  cards: [{
+    title: "Asides are knights",
+    rules: [
+      "An <b>aside</b> is a line the other characters on stage don't hear. It is for the audience. Your Folger text marks it <i>[aside]</i>.",
+      "<b>Asides are knights.</b> Like a knight in a knights-and-knaves puzzle, an aside never lies: the character says what he really thinks.",
+      "Lines spoken to other characters can be honest, or a mask. Check them against the asides.",
+      "When someone's public words and his aside disagree, believe the aside about what he thinks. He can still be wrong about the world.",
+      "Folger sometimes writes <i>[aside to Banquo]</i>. Then Banquo hears it too, so it is a private word to him, not a plain aside, and the knight rule does not cover it."
+    ]
+  }],
+  drill: [
+    { t: "pick", quote: [
+        { spk: "Sam", sd: "to his boss", l: ["I'd never leave this job!"] },
+        { spk: "Sam", sd: "aside", l: ["I'd quit tomorrow."] }], made: true,
+      q: "Which line shows what Sam really thinks?", opts: ["I'd quit tomorrow.", "I'd never leave this job!", "You can't tell."], a: 0,
+      why: "The aside is the knight." },
+    { t: "pick", q: "Which line is a knight?", opts: ["[aside] He'll never see it coming.", "[to the king] Your Majesty, I'm honored.", "[to the guests] Welcome, friends!"], a: 0,
+      why: "Only the aside is sure to be what the speaker thinks." },
+    { t: "pick", quote: [
+        { spk: "Nell", sd: "aside", l: ["I can't stand him."] },
+        { spk: "Nell", sd: "to Tom", l: ["Dear friend, welcome!"] }], made: true,
+      q: "What do you know about \"Dear friend\"?", opts: ["It's a mask: she can't stand him.", "She changed her mind.", "The aside was a lie."], a: 0,
+      why: "The aside is the knight, so the welcome is a mask." },
+    { t: "pick", q: "A character speaks to others on stage. Can you trust the line as what he really thinks?",
+      opts: ["Not by itself. Check it against the asides.", "Yes, always.", "No. Spoken lines are always lies."], a: 0,
+      why: "A spoken line can be honest or a mask. Only an aside is sure." },
+    { t: "pick", quote: [{ spk: "Duke", sd: "aside", l: ["The prince suspects nothing."] }], made: true,
+      q: "What do you know for sure?", opts: ["The duke believes the prince suspects nothing.", "The prince suspects nothing.", "The duke is lying."], a: 0,
+      why: "An aside tells you what the speaker thinks. The duke means it. He could still be wrong about the prince." }
+  ],
+  act1: [
+    { t: "pick", ctx: "King Duncan thanks Macbeth. Then the king names his son Malcolm heir to the throne.",
+      quote: [
+        { spk: "Macbeth", l: ["The service and the loyalty I owe", "In doing it pays itself."], cite: "1.4.25–26" },
+        { spk: "Macbeth", sd: "aside", l: ["Stars, hide your fires;", "Let not light see my black and deep desires."], cite: "1.4.57–58" }],
+      q: "Which line shows what Macbeth really wants?", opts: ["Stars, hide your fires", "The service and the loyalty I owe"], a: 0,
+      why: "To the king he talks of loyalty. In the aside, the knight, he talks of black desires." },
+    { t: "pick", ctx: "Ross has just named Macbeth Thane of Cawdor. One prophecy is left.",
+      quote: [{ spk: "Macbeth", sd: "aside", l: ["Glamis and Thane of Cawdor!", "The greatest is behind."], cite: "1.3.125–126" }],
+      q: "This is an aside, so it's a knight. What is on Macbeth's mind?", opts: ["Becoming king", "Thanking Ross", "Going home"], a: 0,
+      why: "Behind here means still to come. The greatest title left is king." },
+    { t: "pick", ctx: "A little later, in another aside.",
+      quote: [{ spk: "Macbeth", sd: "aside", l: ["My thought, whose murder yet is but fantastical,"], cite: "1.3.152" }],
+      q: "What has Macbeth's mind already turned to?", opts: ["Murder", "The battle", "His wife"], a: 0,
+      why: "The murder is only imagined so far (fantastical means imaginary). But he is thinking it." },
+    { t: "pick", ctx: "Banquo notices Macbeth is lost in thought.",
+      quote: [{ spk: "Macbeth", sd: "aside", l: ["If chance will have me king, why, chance may crown me", "Without my stir."], cite: "1.3.157–159" }],
+      q: "What does Macbeth tell himself?", opts: ["If fate wants me king, it can crown me without my doing anything.", "I will fight for the crown tomorrow.", "Chance has already crowned me."], a: 0,
+      why: "Stir means action. For now, he tells himself he can wait." },
+    { t: "pick", ctx: "Duncan speaks of the traitor Cawdor. Macbeth walks in right after.",
+      quote: [{ spk: "Duncan", l: ["There’s no art", "To find the mind’s construction in the face."], cite: "1.4.13–14" }],
+      q: "Duncan can't read a mind in a face. What does the audience get that Duncan doesn't?", opts: ["The asides", "A better seat", "The king's crown"], a: 0,
+      why: "We hear the asides. Duncan only sees faces." }
+  ]
+}
+];
+
+/* ---------- app ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const done = {};               // this visit only; nothing is stored on the device
+let L = null;                  // the lesson in progress
+
+function renderHome() {
+  $("units").innerHTML = UNITS.map((u, i) => `
+    <li class="unit">
+      <span class="no">${String(i + 1).padStart(2, "0")}</span>
+      <div><h2>${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
+      <div class="go">
+        <button class="btn${done[u.id + ":drill"] ? " done" : ""}" type="button" data-start="${i}:drill">Drill</button>
+        <button class="btn${done[u.id + ":act1"] ? " done" : ""}" type="button" data-start="${i}:act1">Act 1 lines</button>
+      </div>
+    </li>`).join("");
+}
+
+function show(which) {
+  $("home").hidden = which !== "home";
+  $("lesson").hidden = which !== "lesson";
+}
+
+function start(ui, kind) {
+  const u = UNITS[ui];
+  const items = kind === "drill" ? [...u.cards.map(c => ({ t: "card", card: c })), ...u.drill] : u.act1.slice();
+  L = { ui, kind, queue: items.slice(), total: items.length, cleared: 0, cur: null, state: "ask", pick: null, tiles: [] };
+  $("where").textContent = `${String(ui + 1).padStart(2, "0")} · ${u.title} · ${kind === "drill" ? "Drill" : "Act 1"}`;
+  show("lesson");
+  try { history[history.state && history.state.hark ? "replaceState" : "pushState"]({ hark: 1 }, ""); } catch (err) {}
+  next();
+}
+
+function setBar() {
+  const pct = Math.round(100 * L.cleared / L.total);
+  $("bar").firstElementChild.style.width = pct + "%";
+  $("bar").setAttribute("aria-valuetext", pct === 0 ? "just started" : pct < 50 ? "under way" : pct < 100 ? "more than halfway" : "done");
+}
+
+function foot(state, html) {
+  const f = $("lfoot");
+  f.className = "lfoot" + (state === "right" ? " right" : state === "wrong" ? " wrong" : "");
+  $("fb").innerHTML = html || "";
+}
+
+function quoteHTML(q, made) {
+  return `<div class="quote${made ? " made" : ""}">` + q.map(s => `
+    <div class="speech"><span class="spk">${esc(s.spk)}${s.sd ? `<span class="sd">[${esc(s.sd)}]</span>` : ""}${s.cite ? `<span class="cite">Folger ${esc(s.cite)}</span>` : ""}</span>${s.l.map(x => `<span class="ln">${esc(x)}</span>`).join("")}</div>`).join("") + `</div>`;
+}
+
+function cardHTML(c) {
+  return `<div class="card"><h3>${esc(c.title)}</h3>` +
+    (c.pairs ? `<div class="pairs">${c.pairs.map(p => `<span class="a">${esc(p[0])}</span><span class="b">${esc(p[1])}</span>`).join("")}</div>` : "") +
+    `<ul class="rules">${c.rules.map(r => `<li>${r}</li>`).join("")}</ul></div>`;
+}
+
+function next() {
+  setBar();
+  $("lfoot").hidden = false;
+  if (!L.queue.length) return finish();
+  const it = L.cur = L.queue.shift();
+  L.state = "ask"; L.pick = null; L.tiles = [];
+  foot("", "");
+  const act = $("act");
+  let h = "";
+  if (it.t === "card") {
+    h = cardHTML(it.card);
+    foot("", `<span class="fb-note">Read these rules. You can open them again any time.</span>`);
+    act.textContent = "Got it"; act.disabled = false; L.state = "card";
+  } else {
+    if (it.ctx) h += `<p class="ctx">${esc(it.ctx)}</p>`;
+    if (it.quote) h += quoteHTML(it.quote, it.made);
+    h += `<p class="q">${esc(it.q)}</p>`;
+    if (it.ex) h += `<p class="ex">${esc(it.ex)}</p>`;
+    act.textContent = "Check"; act.disabled = true;
+    if (it.t === "pick") {
+      L.order = shuffle(it.opts.map((_, i) => i));
+      h += `<div class="opts">${L.order.map((oi, k) => `<button class="opt" type="button" data-o="${oi}"><span class="k">${k + 1}</span><span>${esc(it.opts[oi])}</span></button>`).join("")}</div>`;
+    } else if (it.t === "tiles") {
+      L.bank = shuffle([...it.ans, ...(it.extra || [])]);
+      h += `<div class="ans" id="ans"></div><div class="bank" id="bank">${L.bank.map((w, i) => `<button class="tile" type="button" data-b="${i}">${esc(w)}</button>`).join("")}</div>`;
+    } else if (it.t === "match") {
+      const left = shuffle(it.pairs.map((p, i) => i)), right = shuffle(it.pairs.map((p, i) => i));
+      L.mSel = null; L.mDone = 0; L.mMiss = false;
+      h += `<div class="match"><div class="col">${left.map(i => `<button class="mt left" type="button" data-m="L${i}" aria-pressed="false">${esc(it.pairs[i][0])}</button>`).join("")}</div>
+        <div class="col">${right.map(i => `<button class="mt" type="button" data-m="R${i}" aria-pressed="false">${esc(it.pairs[i][1])}</button>`).join("")}</div></div>`;
+      act.textContent = "Continue";
+    }
+  }
+  $("stage").innerHTML = h;
+  $("lbody").scrollTop = 0;
+  $("stage").focus({ preventScroll: true });
+}
+
+function choose(btn) {
+  if (L.state !== "ask") return;
+  document.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+  L.pick = +btn.dataset.o;
+  $("act").disabled = false;
+}
+
+function tileTap(btn) {
+  if (L.state !== "ask") return;
+  if (btn.dataset.b !== undefined) {
+    const i = +btn.dataset.b;
+    L.tiles.push(i); btn.classList.add("used"); btn.disabled = true;
+  } else {
+    const pos = +btn.dataset.a; const i = L.tiles[pos];
+    L.tiles.splice(pos, 1);
+    const b = document.querySelector(`.tile[data-b="${i}"]`); b.classList.remove("used"); b.disabled = false;
+  }
+  $("ans").innerHTML = L.tiles.map((i, pos) => `<button class="tile" type="button" data-a="${pos}">${esc(L.bank[i])}</button>`).join("");
+  $("act").disabled = !L.tiles.length;
+  // keep keyboard focus on a live tile, not lost to the page
+  if (!document.activeElement || document.activeElement === document.body || document.activeElement.disabled || !document.activeElement.isConnected) {
+    const nxt = document.querySelector("#bank .tile:enabled") || $("act");
+    if (!nxt.disabled) nxt.focus();
+  }
+}
+
+function matchTap(btn) {
+  if (L.state !== "ask" || btn.classList.contains("paired")) return;
+  const side = btn.dataset.m[0];
+  document.querySelectorAll(".mt.miss").forEach(b => b.classList.remove("miss"));
+  if (!L.mSel || L.mSel.dataset.m[0] === side) {
+    document.querySelectorAll(".mt.sel").forEach(b => { b.classList.remove("sel"); b.setAttribute("aria-pressed", "false"); });
+    btn.classList.add("sel"); btn.setAttribute("aria-pressed", "true"); L.mSel = btn; foot("", ""); return;
+  }
+  const a = L.mSel, b = btn;
+  if (a.dataset.m.slice(1) === b.dataset.m.slice(1)) {
+    [a, b].forEach(x => { x.classList.remove("sel"); x.removeAttribute("aria-pressed"); x.classList.add("paired"); x.disabled = true; });
+    L.mDone++;
+    if (L.mDone === L.cur.pairs.length) {
+      L.state = "done"; L.cleared++; setBar();
+      foot("right", `<span class="head">Right.</span>${L.mMiss ? "All matched. Keep these handy." : "All matched."}`);
+      $("act").textContent = "Continue"; $("act").disabled = false; $("act").focus();
+    }
+  } else {
+    L.mMiss = true;
+    [a, b].forEach(x => { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); x.classList.add("miss"); });
+    foot("", "Not a pair. Try again.");
+  }
+  L.mSel = null;
+}
+
+function check() {
+  const it = L.cur;
+  let ok = false, ansText = "";
+  if (it.t === "pick") {
+    ok = L.pick === it.a; ansText = it.opts[it.a];
+    document.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true;
+      if (+b.dataset.o === it.a) b.classList.add("right");
+      else if (+b.dataset.o === L.pick) b.classList.add("wrong");
+    });
+  } else if (it.t === "tiles") {
+    const said = L.tiles.map(i => L.bank[i]).join(" ").toLowerCase();
+    ansText = it.ans.join(" ");
+    ok = said === ansText.toLowerCase();
+    $("ans").classList.add(ok ? "right" : "wrong");
+    document.querySelectorAll(".tile").forEach(b => b.disabled = true);
+  }
+  L.state = "done";
+  if (ok) {
+    L.cleared++; setBar();
+    foot("right", `<span class="head">Right.</span>${esc(it.why || "")}`);
+  } else {
+    L.queue.push(it);       // it comes back at the end of the lesson
+    foot("wrong", `<span class="head">Not quite.</span>Answer: <span class="ansline">${esc(ansText)}</span>. ${esc(it.why || "")}`);
+  }
+  $("act").textContent = "Continue"; $("act").focus();
+}
+
+function finish() {
+  const u = UNITS[L.ui];
+  done[u.id + ":" + L.kind] = true;
+  const nextUnit = UNITS[L.ui + 1];
+  const drill = L.kind === "drill";
+  $("stage").innerHTML = `<div class="fin">
+    <h2>${drill ? "Drill done" : "Act 1 lines done"}</h2>
+    <p>${drill ? "Now try it on the real thing: lines from Act 1." : "That was Shakespeare, in his own words."}</p>
+    <div class="go">
+      ${drill ? `<button class="btn main" type="button" data-start="${L.ui}:act1">Act 1 lines</button>`
+              : nextUnit ? `<button class="btn main" type="button" data-start="${L.ui + 1}:drill">Next unit</button>` : ""}
+      <button class="btn" type="button" data-home>All units</button>
+    </div></div>`;
+  $("lfoot").hidden = true;
+  L.state = "fin";
+  $("stage").focus({ preventScroll: true });
+}
+
+function goHome() { L = null; renderHome(); show("home"); }
+function leave() {   // Units buttons: step back out of the lesson's history entry
+  if (history.state && history.state.hark) { try { history.back(); return; } catch (err) {} }
+  goHome();
+}
+window.addEventListener("popstate", () => { if (L) { if ($("rulesbox").open) $("rulesbox").close(); goHome(); } });
+
+function openRules() {
+  const u = UNITS[L ? L.ui : 0];
+  $("rbTitle").textContent = u.title;
+  $("rbBody").innerHTML = u.cards.map(cardHTML).join("");
+  $("rulesbox").showModal();
+}
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-start]");
+  if (s) { const [ui, kind] = s.dataset.start.split(":"); return start(+ui, kind); }
+  if (e.target.closest("[data-home]")) return leave();
+  const o = e.target.closest(".opt"); if (o) return choose(o);
+  const t = e.target.closest(".tile"); if (t && !t.disabled) return tileTap(t);
+  const m = e.target.closest(".mt"); if (m) return matchTap(m);
+});
+$("act").addEventListener("click", e => {
+  if (!L || e.detail > 1) return;   // a double click must not skip the feedback
+  if (L.state === "card") { L.cleared++; return next(); }
+  if (L.state === "ask") return check();
+  if (L.state === "done") return next();
+  if (L.state === "fin") return goHome();
+});
+$("quit").addEventListener("click", leave);
+$("showRules").addEventListener("click", openRules);
+$("rbClose").addEventListener("click", () => $("rulesbox").close());
+let downOnBackdrop = false;
+$("rulesbox").addEventListener("mousedown", e => { downOnBackdrop = e.target === $("rulesbox"); });
+$("rulesbox").addEventListener("click", e => { if (e.target === $("rulesbox") && downOnBackdrop) $("rulesbox").close(); });
+$("rulesbox").addEventListener("close", () => { if (L) $("stage").focus({ preventScroll: true }); });
+document.addEventListener("keydown", e => {
+  if (!L || $("rulesbox").open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^[1-9]$/.test(e.key) && L.state === "ask" && L.cur.t === "pick") {
+    const b = document.querySelectorAll(".opt")[+e.key - 1]; if (b) { e.preventDefault(); choose(b); }
+  } else if (e.key === "Enter" && !e.repeat && !$("act").disabled && L.state !== "fin" && !(document.activeElement && document.activeElement.closest(".ltop, header, .tile:enabled, .mt:enabled, .opt:not(.sel)"))) {
+    e.preventDefault(); $("act").click();
+  }
+});
+renderHome();
+</script>
+</body>
+</html>
