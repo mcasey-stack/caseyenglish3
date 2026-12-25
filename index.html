@@ -745,9 +745,9 @@ h1.line-name em { font-style: italic; color: var(--line); font-weight: 500; }
   </button>
   <div class="sw-panel" role="menu">
     <span class="sw-label">// six stops on the line</span>
-    <span class="sw-item is-stub" data-key="rhetoric"><span class="sw-num">01</span><span class="sw-name">Rhetoric</span></span>
+    <a class="sw-item" href="rhetoric/" data-key="rhetoric" role="menuitem"><span class="sw-num">01</span><span class="sw-name">Rhetoric</span></a>
     <a class="sw-item" href="1984/" data-key="1984" role="menuitem"><span class="sw-num">02</span><span class="sw-name">1984</span></a>
-    <span class="sw-item is-stub" data-key="homefire"><span class="sw-num">03</span><span class="sw-name">Home Fire</span></span>
+    <a class="sw-item" href="homefire/" data-key="homefire" role="menuitem"><span class="sw-num">03</span><span class="sw-name">Home Fire</span></a>
     <a class="sw-item" href="beowulf/" data-key="beowulf" role="menuitem"><span class="sw-num">04</span><span class="sw-name">Beowulf</span></a>
     <a class="sw-item" href="macbeth/" data-key="macbeth" role="menuitem"><span class="sw-num">05</span><span class="sw-name">Macbeth</span></a>
     <span class="sw-item is-stub" data-key="narrative"><span class="sw-num">06</span><span class="sw-name">Personal Narrative</span></span>
@@ -1086,7 +1086,8 @@ document.querySelectorAll('.trailer-toggle').forEach(function(btn){
       var iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + id;
       iframe.title = btn.closest('.station').querySelector('.station-name').firstChild.textContent.trim() + ' video';
-      iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
       iframe.loading = 'lazy';
       embed.appendChild(iframe);
       embed.classList.add('open');

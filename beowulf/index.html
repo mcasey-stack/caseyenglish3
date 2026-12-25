@@ -1482,6 +1482,7 @@ function hashFor() {
   if (view === "map") return `#map-${MAP[i].key}`;
   return `#plot-${PLOT[i].key}`;
 }
+let shown = "";   // the pane last drawn, so a phone goes back to the top only when the pane changes
 function render() {
   const list = VIEWS[view], i = idx[view] = Math.max(0, Math.min(list.length - 1, idx[view]));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
@@ -1496,6 +1497,9 @@ function render() {
   $("prev").disabled = i === 0;
   $("next").disabled = i === list.length - 1;
   $("left").scrollTop = 0; $("notes").scrollTop = 0;
+  const now = view + ":" + i;
+  if (shown && shown !== now && window.matchMedia("(max-width: 860px)").matches) window.scrollTo(0, 0);
+  shown = now;
   try { history.replaceState(null, "", hashFor()); } catch (e) {}
 }
 function go(v, i) { view = v; idx[v] = i; render(); }

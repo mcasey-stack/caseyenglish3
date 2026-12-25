@@ -17,7 +17,9 @@
     var btn = box.querySelector('[data-lock]');
     var note = box.querySelector('.lab-note');
     var rev = box.querySelector('.lab-reveal');
-    var min = +(box.getAttribute('data-min') || 8);
+    /* Shortest answer that locks: data-min on a field, else on the box, else 1 (anything written).
+       Put data-min="20" (or so) on a box that asks for a sentence; leave it off a number or a name. */
+    var min = +(box.getAttribute('data-min') || 1);
     function lock(anim){
       fields.forEach(function(f){ f.readOnly = true; });
       if (btn) { btn.disabled = true; btn.textContent = 'Locked in'; }
@@ -35,8 +37,8 @@
     if (saved && saved.locked) lock(false);
     fields.forEach(function(f){ f.addEventListener('input', function(){ put(id, { vals: Array.prototype.map.call(fields, function(x){ return x.value; }), locked: false }); }); });
     if (btn) btn.addEventListener('click', function(){
-      var short = Array.prototype.some.call(fields, function(f){ return !f.hasAttribute('data-optional') && f.value.trim().length < min; });
-      if (short) { if (note) note.textContent = 'Write something first. The answer opens after you commit.'; return; }
+      var short = Array.prototype.filter.call(fields, function(f){ return !f.hasAttribute('data-optional') && f.value.trim().length < Math.max(1, +(f.getAttribute('data-min') || min)); });
+      if (short.length) { if (note) note.textContent = (short.some(function(f){ return !f.value.trim(); }) ? (fields.length > 1 ? 'Fill in every box first.' : 'Write something first.') : 'Write a little more first.') + ' The answer opens after you commit.'; return; }
       put(id, { vals: Array.prototype.map.call(fields, function(x){ return x.value; }), locked: true });
       if (note) note.textContent = '';
       lock(true);
@@ -97,7 +99,7 @@
     var saved = get(id);
     if (saved && saved.locked) check(false);
     btn.addEventListener('click', function(){
-      if (Object.keys(state).length < rows.length) { note.textContent = 'Mark every person first.'; return; }
+      if (Object.keys(state).length < rows.length) { note.textContent = 'Mark every one first.'; return; }
       note.textContent = ''; put(id, { marks: state, locked: true }); check(true);
     });
   });
@@ -139,6 +141,12 @@
 
   /* Copy a block's answers as plain text */
   document.querySelectorAll('[data-copy]').forEach(function(b){
+    /* Fields here that no commit box saves keep their draft too */
+    var cid = 'copy-' + b.getAttribute('data-copy'), box = document.getElementById(b.getAttribute('data-copy'));
+    var loose = box ? Array.prototype.filter.call(box.querySelectorAll('textarea, input[type=text]'), function(f){ return !f.closest('[data-commit]'); }) : [];
+    var kept = get(cid);
+    if (kept && kept.vals) loose.forEach(function(f, i){ if (typeof kept.vals[i] === 'string') f.value = kept.vals[i]; });
+    loose.forEach(function(f){ f.addEventListener('input', function(){ put(cid, { vals: loose.map(function(x){ return x.value; }) }); }); });
     b.addEventListener('click', function(){
       var scope = document.getElementById(b.getAttribute('data-copy'));
       if (!scope) return;
@@ -158,7 +166,8 @@
   /* Clear this page's answers */
   document.querySelectorAll('[data-lab-reset]').forEach(function(b){
     b.addEventListener('click', function(){
-      if (b.dataset.armed !== '1') { var label = b.textContent; b.dataset.armed = '1'; b.textContent = 'Click again to clear every answer on this page'; setTimeout(function(){ b.dataset.armed = ''; b.textContent = label; }, 5000); return; }
+      if (b.dataset.armed !== '1') { var label = b.textContent; b.dataset.armed = '1'; b.dataset.armedAt = Date.now(); b.textContent = 'Click again to clear every answer on this page'; setTimeout(function(){ b.dataset.armed = ''; b.textContent = label; }, 5000); return; }
+      if (Date.now() - (+b.dataset.armedAt || 0) < 600) return;
       Object.keys(localStorage).forEach(function(k){ if (k.indexOf(KEY) === 0) localStorage.removeItem(k); });
       location.reload();
     });

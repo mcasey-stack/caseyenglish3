@@ -781,6 +781,7 @@ $("rulesbox").addEventListener("click", e => { if (e.target === $("rulesbox") &&
 $("rulesbox").addEventListener("close", () => { if (L) $("stage").focus({ preventScroll: true }); });
 document.addEventListener("keydown", e => {
   if (!L || $("rulesbox").open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "Enter" && e.repeat) { e.preventDefault(); return; }   // a held Enter must not press Continue and skip the feedback
   if (/^[1-9]$/.test(e.key) && L.state === "ask" && L.cur.t === "pick") {
     const b = document.querySelectorAll(".opt")[+e.key - 1]; if (b) { e.preventDefault(); choose(b); }
   } else if (e.key === "Enter" && !e.repeat && !$("act").disabled && L.state !== "fin" && !(document.activeElement && document.activeElement.closest(".ltop, header, .tile:enabled, .mt:enabled, .opt:not(.sel)"))) {

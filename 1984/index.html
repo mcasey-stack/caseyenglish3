@@ -798,10 +798,12 @@ function renderActs(a) {
 function checkNewspeak(k) {
   const it = ACTS.find(a => a.key === "newspeak").items[k];
   const raw = (document.querySelector(`[data-save="newspeak:${k}"]`).value || "").toLowerCase();
-  const words = raw.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  /* the rules panel writes the prefixes with a hyphen (un-, plus-), so "un-cold" counts as "uncold" */
+  const split = s => s.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+  const words = split(raw.replace(/[-\u2010\u2011]/g, "")), parts = split(raw);
   const fb = $("f" + k);
   if (!words.length) { fb.className = "fb no"; fb.textContent = "Type a translation first."; return; }
-  const banned = it.ban.find(b => words.includes(b));
+  const banned = it.ban.find(b => words.includes(b) || parts.includes(b));
   const hit = it.need.every(group => group.some(w => words.includes(w)));
   if (banned) { fb.className = "fb no"; fb.textContent = `"${banned}" is oldspeak. ${it.hint}`; }
   else if (hit) { fb.className = "fb ok"; fb.textContent = it.ok; }
@@ -828,6 +830,7 @@ function hashFor() {
   return `#${view}-${VIEWS[view][i].key}`;
 }
 
+let shown = "";   // the pane last drawn, so a phone goes back to the top only when the pane changes
 function render() {
   const list = VIEWS[view], i = idx[view] = Math.max(0, Math.min(list.length - 1, idx[view]));
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
@@ -840,17 +843,22 @@ function render() {
   $("prev").disabled = i === 0;
   $("next").disabled = i === list.length - 1;
   $("left").scrollTop = 0; $("notes").scrollTop = 0;
+  const now = view + ":" + i;
+  if (shown && shown !== now && window.matchMedia("(max-width: 800px)").matches) window.scrollTo(0, 0);
+  shown = now;
   history.replaceState(null, "", hashFor());
 }
 
 function go(v, i) { view = v; idx[v] = i; render(); }
+/* the pane is rebuilt on a step change, so a keyboard user is put in the new answer box */
+function focusStep() { const box = document.querySelector(`[data-save="circle:${circleStep}"]`); if (box) box.focus(); }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-go],[data-view],[data-step],[data-reveal],[data-check],[data-copy]");
   if (!t) return;
   if (t.dataset.go) { const [v, i] = t.dataset.go.split(":"); go(v, +i); }
   else if (t.dataset.view) { view = t.dataset.view; render(); }
-  else if (t.dataset.step !== undefined) { circleStep = +t.dataset.step; render(); }
+  else if (t.dataset.step !== undefined) { circleStep = +t.dataset.step; render(); if (e.detail === 0) focusStep(); }   // detail 0: pressed by keyboard
   else if (t.dataset.reveal) {
     const r = $(t.dataset.reveal), box = t.closest(".card") && t.closest(".card").querySelector("textarea");
     if (r.hidden && box && !box.value.trim() && !t.dataset.nudged) {
@@ -875,7 +883,7 @@ document.addEventListener("keydown", e => {
     if (e.key === "Enter" && e.target.matches("input[data-save^='newspeak:']")) checkNewspeak(+e.target.dataset.save.split(":")[1]);
     return;
   }
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches("g.node")) { e.preventDefault(); circleStep = +e.target.dataset.step; render(); return; }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("g.node")) { e.preventDefault(); circleStep = +e.target.dataset.step; render(); focusStep(); return; }
   if (e.key === "ArrowRight") { idx[view]++; render(); }
   if (e.key === "ArrowLeft") { idx[view]--; render(); }
 });

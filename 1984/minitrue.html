@@ -226,7 +226,7 @@ p { margin: 0; }
         <span class="secs" id="timerNum">25</span>
       </div>
       <form class="guess" id="guessForm" autocomplete="off">
-        <input id="guess" name="guess" type="text" aria-label="Your answer" aria-describedby="promptText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Your answer">
+        <input id="guess" name="guess" type="text" aria-label="Your answer" aria-describedby="promptText" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="80" placeholder="Your answer">
         <button class="btn" id="sendBtn" type="submit">Send</button>
       </form>
       <p class="feedback" id="feedback" aria-live="polite"></p>
@@ -256,6 +256,7 @@ p { margin: 0; }
     </form>
     <p class="feedback" id="postMsg" aria-live="polite" hidden></p>
     <ol class="recap" id="recap"></ol>
+    <label class="xt"><input type="checkbox" id="extraTimeEnd"> Extra time: twice as long on each prompt</label>
     <div class="row">
       <button class="btn" id="againBtn" type="button">Play again</button>
       <button class="btn quiet" id="endScoresBtn" type="button">Scores</button>
@@ -515,8 +516,9 @@ if (typeof module !== "undefined") module.exports = Engine;
   function startRound() {
     var p = current();
     countPlay();
+    // Extra time is chosen when a climb starts, never on a climb restored after a reload.
+    if (state.phase === "rules") state.extra = $("extraTime").checked;
     state.phase = "play";
-    if (state.round === 0 && !state.results.length && $("extraTime")) state.extra = $("extraTime").checked;
     if (!state.deadline) state.deadline = Date.now() + roundMs();
     save();
     show("playCard");
@@ -692,15 +694,20 @@ if (typeof module !== "undefined") module.exports = Engine;
       method: "POST", headers: { "content-type": "text/plain" },
       body: JSON.stringify({ day: state.day, run: state.run, initials: ini, tokens: state.results.map(function (r) { return r.token; }).filter(Boolean) })
     }).then(function (r) {
-      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "The scoreboard had a problem. Try again."); return j; });
+      return r.json().then(function (j) {
+        if (r.status === 409) return null; // already on the board: an earlier post got through and its reply was lost
+        if (!r.ok) { var e = new Error(j.error || "The scoreboard had a problem. Try again."); e.fromServer = true; throw e; }
+        return j;
+      });
     }).then(function (j) {
       store("minitrue:initials", ini);
       state.posted = ini; save();
-      renderBoard(j.board, "today", ini);
+      if (j) renderBoard(j.board, "today", ini);
+      else { mine = ini; fetchBoard(); }
       openBoard("end");
     }, function (e) {
       msg.hidden = false;
-      msg.textContent = e && e.message && !/fetch|network/i.test(e.message) ? e.message : "Can't reach the scoreboard. Try again.";
+      msg.textContent = e && e.fromServer ? e.message : "Can't reach the scoreboard. Try again.";
     }).then(function () { $("postBtn").disabled = false; });
   });
 
@@ -753,6 +760,14 @@ if (typeof module !== "undefined") module.exports = Engine;
   });
 
   $("startBtn").addEventListener("click", function () { state.deadline = 0; startRound(); });
+
+  // Extra time is remembered on this device; the same box is on the start card and the end card.
+  var xts = [$("extraTime"), $("extraTimeEnd")];
+  function setExtra(on) { xts.forEach(function (x) { x.checked = on; }); }
+  setExtra(store("minitrue:extra") === "1");
+  xts.forEach(function (x) {
+    x.addEventListener("change", function () { store("minitrue:extra", x.checked ? "1" : "0"); setExtra(x.checked); });
+  });
 
   // ----- boot -----
   drawScene();
