@@ -1,0 +1,7 @@
+# Every page (security evaluation 2026-12-25): the browser keeps to the declared file type, and no
+# other site may show a page of this one inside a frame.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
