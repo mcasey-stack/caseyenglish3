@@ -1,0 +1,57 @@
+{
+  "name": "Guided line",
+  "theme": {
+    "bg": "#0D120F",
+    "panel": "#17211B",
+    "fg": "#E6EDE6",
+    "accent": "#4FCB8B"
+  },
+  "stops": [
+    {
+      "page": "/syllabus/",
+      "name": "Syllabus",
+      "do": "Read what we'll study and what's expected."
+    },
+    {
+      "page": "/rhetoric/",
+      "name": "Rhetoric",
+      "do": "Answer the first box and lock it in. Then name the move."
+    },
+    {
+      "page": "/1984/",
+      "name": "1984",
+      "do": "Open Plot first. Quotes and Activities make sense after."
+    },
+    {
+      "page": "/homefire/",
+      "name": "Home Fire",
+      "do": "Start in the side room. Guess the number before you read why."
+    },
+    {
+      "page": "/beowulf/",
+      "name": "Beowulf",
+      "do": "Open Plot, then find the story on the Map."
+    },
+    {
+      "page": "/macbeth/",
+      "name": "Macbeth",
+      "do": "Open Plot, then test yourself on the Quotes."
+    },
+    {
+      "page": "/macbeth/hark.html",
+      "name": "Hark",
+      "do": "Pick a unit and learn to hear Shakespeare's English."
+    }
+  ],
+  "end": "End of the line. Go back to any stop you like.",
+  "after": [
+    {
+      "href": "/",
+      "name": "The line"
+    },
+    {
+      "href": "https://shawneehub.netlify.app/arcade/",
+      "name": "The Arcade"
+    }
+  ]
+}
