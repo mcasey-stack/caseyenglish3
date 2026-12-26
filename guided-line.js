@@ -108,29 +108,29 @@
     css.textContent =
       '#gl-strip{position:fixed;left:0;right:0;bottom:0;z-index:99990;box-sizing:border-box;' +
         'display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:36px;padding:6px 12px;' +
-        'background:var(--a11y-bg,rgba(20,17,11,.96));color:var(--a11y-fg,#E8DBB5);' +
-        'border-top:1px solid var(--a11y-accent,#D4A845);' +
+        'background:var(--a11y-bg,var(--gl-bg,rgba(20,17,11,.96)));color:var(--a11y-fg,var(--gl-fg,#E8DBB5));' +
+        'border-top:1px solid var(--a11y-accent,var(--gl-accent,#D4A845));' +
         'font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}' +
       '#gl-strip *{box-sizing:border-box}' +
-      '#gl-strip .gl-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--a11y-accent,#D4A845);white-space:nowrap}' +
+      '#gl-strip .gl-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--a11y-accent,var(--gl-accent,#D4A845));white-space:nowrap}' +
       '#gl-strip .gl-do{flex:1 1 220px;min-width:0;margin:0;color:inherit;font:inherit}' +
-      '#gl-strip a,#gl-strip button{font:inherit;color:var(--a11y-fg,#E8DBB5);background:none;border:0;padding:4px 6px;margin:0;cursor:pointer;' +
-        'text-decoration:underline;text-decoration-color:var(--a11y-accent,#D4A845);text-underline-offset:3px;border-radius:3px;min-height:28px}' +
-      '#gl-strip a.gl-next{color:var(--a11y-accent,#D4A845);font-weight:600;white-space:normal}' +
+      '#gl-strip a,#gl-strip button{font:inherit;color:var(--a11y-fg,var(--gl-fg,#E8DBB5));background:none;border:0;padding:4px 6px;margin:0;cursor:pointer;' +
+        'text-decoration:underline;text-decoration-color:var(--a11y-accent,var(--gl-accent,#D4A845));text-underline-offset:3px;border-radius:3px;min-height:28px}' +
+      '#gl-strip a.gl-next{color:var(--a11y-accent,var(--gl-accent,#D4A845));font-weight:600;white-space:normal}' +
       '#gl-strip a:hover,#gl-strip button:hover{background:rgba(128,128,128,.22)}' +
       '#gl-strip .gl-x{text-decoration:none;font-size:18px;line-height:1;padding:4px 9px}' +
       '#gl-strip .gl-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-left:auto}' +
       '#gl-route{position:fixed;left:8px;right:8px;z-index:99991;max-width:360px;margin-left:auto;' +
         'bottom:calc(var(--gl-h,40px) + 6px);max-height:calc(100vh - var(--gl-h,40px) - 24px);overflow:auto;' +
-        'background:var(--a11y-panel-bg,#1A1610);color:var(--a11y-fg,#E8DBB5);border:1px solid var(--a11y-accent,#D4A845);' +
+        'background:var(--a11y-panel-bg,var(--gl-panel-bg,#1A1610));color:var(--a11y-fg,var(--gl-fg,#E8DBB5));border:1px solid var(--a11y-accent,var(--gl-accent,#D4A845));' +
         'border-radius:6px;padding:10px 12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5)}' +
       '#gl-route[hidden]{display:none}' +
       '#gl-route ol{list-style:none;margin:0;padding:0}' +
       '#gl-route li{margin:0;padding:0}' +
       '#gl-route a{display:flex;gap:8px;padding:7px 6px;color:inherit;text-decoration:none;border-radius:3px}' +
       '#gl-route a:hover{background:rgba(128,128,128,.22)}' +
-      '#gl-route a[aria-current]{color:var(--a11y-accent,#D4A845);font-weight:600}' +
-      '#gl-route .gl-mark{width:1em;flex:none;color:var(--a11y-accent,#D4A845)}' +
+      '#gl-route a[aria-current]{color:var(--a11y-accent,var(--gl-accent,#D4A845));font-weight:600}' +
+      '#gl-route .gl-mark{width:1em;flex:none;color:var(--a11y-accent,var(--gl-accent,#D4A845))}' +
       '#gl-strip :focus-visible,#gl-route :focus-visible{outline:2px solid currentColor;outline-offset:2px}' +
       '.gl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
       'html.gl-on .bbw-fab{bottom:calc(22px + var(--gl-h,40px))}' +
@@ -138,10 +138,11 @@
     doc.head.appendChild(css);
     var th = route.theme || {};
     function paint(n) {
-      if (th.bg) n.style.setProperty('--a11y-bg', th.bg);
-      if (th.panel) n.style.setProperty('--a11y-panel-bg', th.panel);
-      if (th.fg) n.style.setProperty('--a11y-fg', th.fg);
-      if (th.accent) n.style.setProperty('--a11y-accent', th.accent);
+      // Fallbacks only: a page's own --a11y-* colours win.
+      if (th.bg) n.style.setProperty('--gl-bg', th.bg);
+      if (th.panel) n.style.setProperty('--gl-panel-bg', th.panel);
+      if (th.fg) n.style.setProperty('--gl-fg', th.fg);
+      if (th.accent) n.style.setProperty('--gl-accent', th.accent);
     }
 
     var strip = el('nav', { id: 'gl-strip', 'aria-label': route.name || 'Guided line' });
